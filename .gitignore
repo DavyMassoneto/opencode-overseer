@@ -1,0 +1,70 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+.pnp.*
+
+# Package and build output
+*.tgz
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Tests and coverage
+coverage/
+.nyc_output/
+.vitest/
+test-results/
+
+# Caches
+.cache/
+.eslintcache
+.npm/
+.biome/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.iml
+*.swp
+*~
+
+# Operating system
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# Windows reserved-name artifacts (e.g. from "> nul" in bash)
+nul
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Git worktrees
+.worktrees/
+
+# Local OpenCode configuration
+.opencode/

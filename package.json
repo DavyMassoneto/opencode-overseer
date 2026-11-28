@@ -1,0 +1,63 @@
+{
+  "name": "@davy121/opencode-vigia",
+  "version": "0.1.0",
+  "description": "OpenCode v2 server plugin: timely evidence to the delegating agent that a child call keeps blocking it or that the delegated work drifted from the objective",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "vigia",
+    "subagent",
+    "agent"
+  ],
+  "license": "MIT",
+  "author": "DavyMassoneto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DavyMassoneto/opencode-vigia.git"
+  },
+  "homepage": "https://github.com/DavyMassoneto/opencode-vigia#readme",
+  "bugs": {
+    "url": "https://github.com/DavyMassoneto/opencode-vigia/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/entry.ts"
+  },
+  "imports": {
+    "#vigia/*": "./src/*/index.ts"
+  },
+  "files": [
+    "src",
+    "!src/**/tests"
+  ],
+  "scripts": {
+    "format": "biome check --write .",
+    "lint": "biome ci .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "validate": "npm run lint && npm run typecheck && npm test"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.4.1",
+    "@opencode/schema": ">=2.4.1",
+    "effect": "^4.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@opencode/cli": "2.4.2",
+    "@opencode/client": "2.4.2",
+    "@opencode/plugin": "2.4.2",
+    "@opencode/schema": "2.4.2",
+    "@opencode/util": "2.4.2",
+    "@types/node": "24.19.4",
+    "effect": "4.1.0",
+    "git-cliff": "2.14.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

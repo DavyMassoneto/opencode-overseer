@@ -1,0 +1,14 @@
+{
+  "name": "@davy121/opencode-vigia-contract-probe",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Test-only plugin that records what the OpenCode 2.4.2 plugin API delivers. Never part of the published tarball.",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.4.1",
+    "effect": "^4.0.0"
+  }
+}

@@ -1,0 +1,25 @@
+# RULES
+
+- Always follow docs/architecture.md
+- Always follow docs/standards/legibilidade.md
+- Always follow docs/standards/tipagem.md
+- Always follow docs/standards/responsabilidade.md
+- Always follow docs/standards/desempenho.md
+- Code, identifiers, contracts, JSON and integration examples are written in English; specification, architecture, standards and notices to the user are written in Portuguese. Glossary: `child` = filho, `objective` = delegação vigente, `look` = janela julgada. Do not translate identifiers or keep two divergent specifications.
+- Follow SRP, DRY, YAGNI and Clean Code; keep code readable and consistently spaced. Write control-flow bodies on separate lines with braces.
+- Keep type declarations and constants separate from implementation; do not declare inline object types in implementation. Constants, texts, magic numbers, identification literals, styles and schemas never sit in implementation code: each lives in its own file. Validation schemas live in `schemas.ts`, a file that holds only schemas, and never in `constants.ts`.
+- Do not mix standalone functions with class declarations in the same file.
+- No unnecessary function: a trivial type guard, a trivial predicate, a function that only returns a text or a template, a method that only forwards the call.
+- Combine type and value imports from the same module into one declaration using inline `type`.
+- Do not declare functions inside other functions; keep responsibilities separate.
+- Use ternaries only for very small expressions; prefer explicit conditionals when they improve readability.
+- Folders have one cohesive, explicit responsibility. Types, constants and helpers live in the folder of the capability that uses them; do not create shared folders grouped by technical category. A contract folder is allowed only when it marks an architectural boundary, such as `public/` in docs/architecture.md.
+- Imports and barrel exports never include file extensions or `index`. Within the same directory use `./arquivo`; for a child or sibling directory use `./componente` or `../componente`; never `../../`. For more distant imports, use the highest applicable directory barrel that does not reexport the consumer. Never import individual files across areas.
+- Every source directory must contain one barrel named `index.ts`, containing only `export * from` or `export { default as Name } from` declarations. Exception: `tests/integration/`, which holds only test files.
+- A folder name states what it holds; name it for what it does, not for the domain noun it serves.
+- Do not use `any`, `unknown`, `Record`, index signatures, type assertions, casts, `as const` or `satisfies`, nor any workaround for them.
+- Comments in code, default values and fallbacks without justification, `biome-ignore`, `@ts-ignore`, `@ts-expect-error` and `@ts-nocheck` are forbidden.
+- The plugin performs no filesystem write, starts no subprocess and reads no database. State lives in memory; after a reload or restart nothing is rearmed.
+- Tests are real: no mocks, fakes, spies, `vi.fn`, `vi.mock` or fake timers. Tests of the core exercise real functions; acceptance exercises the installed package on a private server. Every verification includes an input that must be rejected, not only inputs that must work.
+- Tests use Vitest with `expect`: one scenario per test, shared fixtures in the support modules under `tests/fixtures/`.
+- Changing `docs/architecture.md`, `AGENTS.md`, `docs/standards/`, `biome.json`, `tsconfig.json` or the workflows to make the code fit is the owner's decision.

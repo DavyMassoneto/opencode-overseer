@@ -2,7 +2,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { type LinkType } from "./types"
 
-export const DEFAULT_SCRATCH_FOLDER = "opencode-vigia-scratch"
+export const DEFAULT_SCRATCH_FOLDER = "vigia-scratch"
 
 export const SCRATCH_ROOT = process.env.VIGIA_TEST_SCRATCH
   ? process.env.VIGIA_TEST_SCRATCH

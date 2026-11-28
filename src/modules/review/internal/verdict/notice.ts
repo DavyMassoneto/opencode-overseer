@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto"
+import { redactSecrets } from "../prompt"
 import {
   CHARACTER_PATTERN,
   CODE_CONSTRAINT,
@@ -31,8 +32,6 @@ import {
   NOTICE_TRUNCATION_MARKER,
   NOTICE_TYPE,
   NOTICE_VERSION,
-  REDACTED_SECRET,
-  SECRET_PATTERNS,
 } from "./constants"
 import {
   type FindingCandidate,
@@ -112,14 +111,6 @@ function escapeCharacter(character: string): string {
     return `&#${String(code)};`
   }
   return character
-}
-
-function redactSecrets(reason: string): string {
-  let redacted = reason
-  for (const pattern of SECRET_PATTERNS) {
-    redacted = redacted.replace(pattern, REDACTED_SECRET)
-  }
-  return redacted
 }
 
 function shortenQuotation(quotation: string, budget: number): string {

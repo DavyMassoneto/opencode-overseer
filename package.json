@@ -1,6 +1,6 @@
 {
   "name": "@davy121/opencode-vigia",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "OpenCode v2 server plugin: timely evidence to the delegating agent that a child call keeps blocking it or that the delegated work drifted from the objective",
   "keywords": [
     "opencode",

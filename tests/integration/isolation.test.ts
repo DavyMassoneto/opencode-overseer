@@ -1,20 +1,33 @@
 import { existsSync, mkdirSync, rmSync, symlinkSync } from "node:fs"
-import { join } from "node:path"
+import { dirname, join } from "node:path"
 import { afterAll, expect, test } from "vitest"
 import {
   buildAgents,
   buildGlobalPermissions,
   buildPreflightEnvironment,
   buildTestConfiguration,
+  canonicalPath,
   checkPreflightReport,
   createFixtureCommand,
   createRunFolderName,
+  DARWIN_PLATFORM,
+  DARWIN_SYSTEM_CONFIG_DIRECTORY,
   DATABASE_ENVIRONMENT,
+  DATABASE_FILE_NAME,
+  DIRECTORY_LINK_TYPE,
+  environmentObject,
   hasPermissionAllowed,
+  isWithin,
+  LINUX_PLATFORM,
+  LINUX_SYSTEM_CONFIG_DIRECTORY,
+  OPENCODE_APPLICATION_FOLDER,
+  PROGRAM_DATA_ENVIRONMENT,
   planScratchLayout,
   runPreflightChild,
   SCRATCH_ROOT,
+  systemConfigDirectory,
   validateScratchLayout,
+  WINDOWS_PLATFORM,
 } from "../fixtures"
 
 const created: Array<string> = []
@@ -39,8 +52,17 @@ test("approves a fresh run folder without creating it", () => {
   expect(existsSync(layout.root)).toBe(false)
 })
 
+test("checks the machine-wide configuration directory each platform uses", () => {
+  const empty = environmentObject([])
+  expect(systemConfigDirectory(LINUX_PLATFORM, empty)).toBe(LINUX_SYSTEM_CONFIG_DIRECTORY)
+  expect(systemConfigDirectory(DARWIN_PLATFORM, empty)).toBe(DARWIN_SYSTEM_CONFIG_DIRECTORY)
+  expect(systemConfigDirectory(WINDOWS_PLATFORM, empty)).toBeNull()
+  const windows = environmentObject([{ name: PROGRAM_DATA_ENVIRONMENT, value: "C:\\ProgramData" }])
+  expect(systemConfigDirectory(WINDOWS_PLATFORM, windows)).toBe(join("C:\\ProgramData", OPENCODE_APPLICATION_FOLDER))
+})
+
 test("rejects a run root outside the approved scratch", () => {
-  const layout = planScratchLayout(join("D:\\Projects\\opencode-vigia", "scratch-escape"))
+  const layout = planScratchLayout(join(dirname(SCRATCH_ROOT), "scratch-escape"))
   const decision = validateScratchLayout(layout)
   expect(decision.approved).toBe(false)
   expect(decision.reasons.join(" ")).toContain("approved scratch root")
@@ -60,7 +82,7 @@ test("rejects an ancestor junction before anything is created", () => {
   const target = track(join(SCRATCH_ROOT, createRunFolderName()))
   mkdirSync(target)
   const link = track(join(SCRATCH_ROOT, `${createRunFolderName()}-link`))
-  symlinkSync(target, link, "junction")
+  symlinkSync(target, link, DIRECTORY_LINK_TYPE)
   const root = join(link, "run")
   const decision = validateScratchLayout(planScratchLayout(root))
   expect(decision.approved).toBe(false)
@@ -74,7 +96,7 @@ test("the preflight process resolves every root inside the run folder and writes
   const report = await runPreflightChild(buildPreflightEnvironment(layout))
   const decision = checkPreflightReport(layout, report)
   expect(decision.reasons).toEqual([])
-  expect(report.cwd.startsWith(SCRATCH_ROOT)).toBe(true)
+  expect(isWithin(canonicalPath(SCRATCH_ROOT), canonicalPath(report.cwd))).toBe(true)
   expect(existsSync(layout.root)).toBe(false)
 })
 
@@ -82,7 +104,9 @@ test("rejects a database path that is not the planned one", async () => {
   mkdirSync(SCRATCH_ROOT, { recursive: true })
   const layout = planScratchLayout(join(SCRATCH_ROOT, createRunFolderName()))
   const entries = buildPreflightEnvironment(layout).map((entry) =>
-    entry.name === DATABASE_ENVIRONMENT ? { name: entry.name, value: join("C:\\Windows\\Temp", "opencode.db") } : entry,
+    entry.name === DATABASE_ENVIRONMENT
+      ? { name: entry.name, value: join(dirname(SCRATCH_ROOT), DATABASE_FILE_NAME) }
+      : entry,
   )
   const report = await runPreflightChild(entries)
   const decision = checkPreflightReport(layout, report)
@@ -95,7 +119,7 @@ test("rejects a preflight report whose working directory escaped the scratch", a
   mkdirSync(SCRATCH_ROOT, { recursive: true })
   const layout = planScratchLayout(join(SCRATCH_ROOT, createRunFolderName()))
   const report = await runPreflightChild(buildPreflightEnvironment(layout))
-  const decision = checkPreflightReport(layout, { ...report, cwd: "C:\\Windows" })
+  const decision = checkPreflightReport(layout, { ...report, cwd: dirname(SCRATCH_ROOT) })
   expect(decision.approved).toBe(false)
   expect(decision.reasons.join(" ")).toContain("outside the approved scratch root")
 })

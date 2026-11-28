@@ -1,5 +1,6 @@
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { type LinkType } from "./types"
 
 export const DEFAULT_SCRATCH_FOLDER = "opencode-vigia-scratch"
 
@@ -34,6 +35,15 @@ export const OPENCODE_APPLICATION_FOLDER = "opencode"
 export const HERITABLE_CONFIG_NAMES = ["opencode.json", "opencode.jsonc", ".opencode"]
 
 export const PROGRAM_DATA_ENVIRONMENT = "ProgramData"
+
+export const WINDOWS_PLATFORM = "win32"
+export const DARWIN_PLATFORM = "darwin"
+export const LINUX_PLATFORM = "linux"
+
+export const DARWIN_SYSTEM_CONFIG_DIRECTORY = "/Library/Application Support/opencode"
+export const LINUX_SYSTEM_CONFIG_DIRECTORY = "/etc/opencode"
+
+export const DIRECTORY_LINK_TYPE: LinkType = process.platform === WINDOWS_PLATFORM ? "junction" : "dir"
 
 export const OMNIROUTE_URL = "https://inference.example/v1"
 export const OMNIROUTE_KEY_ENVIRONMENT = "OMNIROUTE_API_KEY"

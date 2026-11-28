@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { Schema } from "effect"
 import { OPENCODE_APPLICATION_FOLDER, PREFLIGHT_TIMEOUT_MS, SCRATCH_ROOT } from "./constants"
 import { environmentObject } from "./environment"
-import { isInside, isWithin } from "./manifest"
+import { canonicalPath, isInside, isWithin } from "./manifest"
 import { PREFLIGHT_REPORT } from "./schemas"
 import { type EnvironmentEntry, type PreflightDecision, type PreflightReport, type ScratchLayout } from "./types"
 
@@ -33,11 +33,11 @@ export function checkPreflightReport(layout: ScratchLayout, report: PreflightRep
     if (item.actual !== item.expected) {
       reasons.push(`The preflight resolved ${item.name} to ${item.actual}, not ${item.expected}.`)
     }
-    if (!isInside(SCRATCH_ROOT, item.actual)) {
+    if (!isInside(canonicalPath(SCRATCH_ROOT), canonicalPath(item.actual))) {
       reasons.push(`The preflight resolved ${item.name} to ${item.actual}, outside the approved scratch root.`)
     }
   }
-  if (!isWithin(SCRATCH_ROOT, report.cwd)) {
+  if (!isWithin(canonicalPath(SCRATCH_ROOT), canonicalPath(report.cwd))) {
     reasons.push(`The preflight ran in ${report.cwd}, outside the approved scratch root.`)
   }
   return { approved: reasons.length === 0, reasons }

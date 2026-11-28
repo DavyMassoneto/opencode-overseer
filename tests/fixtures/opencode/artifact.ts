@@ -1,13 +1,21 @@
 import { spawn } from "node:child_process"
+import { existsSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Schema } from "effect"
-import { NPM_TIMEOUT_MS, OPENCODE_BINARY_FILE, OPENCODE_BINARY_FOLDER } from "./constants"
+import { NPM_CLI_RELATIVE_PARTS, NPM_TIMEOUT_MS, OPENCODE_BINARY_FILE, OPENCODE_BINARY_FOLDER } from "./constants"
 import { PACK_RESULT } from "./schemas"
 import { type CommandResult } from "./types"
 
 export function npmCliPath(): string {
-  return join(dirname(process.execPath), "node_modules", "npm", "bin", "npm-cli.js")
+  const nodeDirectory = dirname(process.execPath)
+  for (const parts of NPM_CLI_RELATIVE_PARTS) {
+    const candidate = join(nodeDirectory, ...parts)
+    if (existsSync(candidate)) {
+      return candidate
+    }
+  }
+  throw new Error(`The npm cli is not installed beside ${process.execPath}.`)
 }
 
 export function opencodeBinaryPath(): string {

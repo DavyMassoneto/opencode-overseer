@@ -4,6 +4,11 @@ export const OPENCODE_BINARY_FOLDER = "bin"
 
 export const OPENCODE_BINARY_FILE = "opencode.exe"
 
+export const NPM_CLI_RELATIVE_PARTS = [
+  ["node_modules", "npm", "bin", "npm-cli.js"],
+  ["..", "lib", "node_modules", "npm", "bin", "npm-cli.js"],
+]
+
 export const OPENCODE_VERSION = "2.4.2"
 
 export const VIGIA_PACKAGE_NAME = "@davy121/opencode-vigia"

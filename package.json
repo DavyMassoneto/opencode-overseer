@@ -24,7 +24,8 @@
     ".": "./src/entry.ts"
   },
   "imports": {
-    "#vigia/*": "./src/*/index.ts"
+    "#vigia/*": "./src/*/index.ts",
+    "#tools/*": "./tools/*/index.ts"
   },
   "files": [
     "src",
@@ -36,6 +37,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:live": "vitest run --config vitest.live.config.ts",
+    "replay": "tsx tools/replay/entry.ts",
     "validate": "npm run lint && npm run typecheck && npm test"
   },
   "peerDependencies": {

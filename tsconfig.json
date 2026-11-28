@@ -13,8 +13,9 @@
     "skipLibCheck": true,
     "types": ["node"],
     "paths": {
-      "#vigia/*": ["./src/*/index.ts"]
+      "#vigia/*": ["./src/*/index.ts"],
+      "#tools/*": ["./tools/*/index.ts"]
     }
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "vitest.config.ts", "vitest.live.config.ts"]
+  "include": ["src/**/*.ts", "tests/**/*.ts", "tools/**/*.ts", "vitest.config.ts", "vitest.live.config.ts"]
 }

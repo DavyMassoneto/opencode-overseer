@@ -9,7 +9,7 @@ Plugin de servidor do OpenCode v2, pacote `@davy121/opencode-vigia`, ID `davy121
 - **A — fato determinístico.** Um shell em primeiro plano de uma sessão filha, iniciado a partir de `shell.created` e associado à chamada pela tripla `(childID, messageID, callID)` e pelo `shellID`, arma **um** prazo. Ao vencer, o plugin confere uma vez o pai atual e a mesma parte `running` e, se ainda valer, entrega um aviso ao pai imediato.
 - **B — julgamento.** O plugin mede trabalho por filho e por objetivo (tokens novos e chamadas concluídas), fecha uma janela, envia a janela a um modelo juiz por `ctx.experimental.generate.text` e transforma um achado válido em aviso, com deduplicação e circuito de falhas em memória.
 
-Os dois compartilham o destino (pai imediato) e a entrega por `ctx.session.synthetic`, não um fluxo único de gatilho. A não dispara B. A fase 0 mede o contrato do host; nenhum dos dois está implementado ainda.
+Os dois compartilham o destino (pai imediato) e a entrega por `ctx.session.synthetic`, não um fluxo único de gatilho. A não dispara B. O aviso de shell está implementado em `src/modules/foreground/` e verificado em servidor real; do aviso de revisão existe, no código, a medição de trabalho em `src/modules/review/internal/work/`.
 
 ## Pastas
 
@@ -30,7 +30,7 @@ Cada instância pertence à sua location. Antes de avisar, o plugin confere pai,
 
 ## Contrato do host
 
-O que o plugin recebe do OpenCode 2.4.2 está medido em `docs/contratos-opencode-2.4.2.md`, com o que é observado, ausente ou diferente do desenho. Duas divergências registradas ali impedem construir sobre elas sem decisão do orquestrador: o tool `subagent` nativo devolve antes de o filho terminar (o pai fica ocioso) e `ctx.experimental.generate.text` não resolve um modelo vindo do bloco `providers` da configuração.
+O que o plugin recebe do OpenCode 2.4.2 está medido em `docs/contratos-opencode-2.4.2.md`, com o que é observado, ausente ou diferente do desenho. Duas divergências registradas ali receberam decisão: o tool `subagent` nativo devolve antes de o filho terminar e o pai fica ocioso, como o desenho previa; e `ctx.experimental.generate.text` falha apenas dentro do `setup`, antes de os providers da configuração serem registrados, e funciona depois do evento `model.updated` — por isso nem o juiz é chamado nem `review.model` é conferido no `setup`, e sim quando a primeira revisão vence, com nova conferência depois de `model.updated`. O sinal de ociosidade vem do hook `experimental.idle`, porque o evento `session.idle` não chega ao plugin.
 
 ## Harness de teste
 

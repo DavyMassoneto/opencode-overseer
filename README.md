@@ -159,7 +159,7 @@ npm run validate
 npm run test:live
 ```
 
-The live suite is not part of `npm test`. It starts a private OpenCode 2.4.2 server on loopback from the `@opencode/cli` development dependency, with the real model credential read read-only from the local OpenCode store, and it fails closed instead of falling back. Each run builds its own roots under `VIGIA_TEST_SCRATCH` (default: a folder in the operating system's temporary directory) and compares them to a manifest before the first write.
+The live suite is not part of `npm test`. It starts a private OpenCode 2.4.2 server on loopback from the `@opencode/cli` development dependency, with the provider's https base URL taken from `VIGIA_TEST_INFERENCE_URL` and the real model credential read read-only from the local OpenCode store, and it fails closed instead of falling back. Each run builds its own roots under `VIGIA_TEST_SCRATCH` (default: a folder in the operating system's temporary directory) and compares them to a manifest before the first write.
 
 ## Releases
 

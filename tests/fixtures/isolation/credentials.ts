@@ -3,7 +3,13 @@ import { homedir } from "node:os"
 import { join } from "node:path"
 import { DatabaseSync } from "node:sqlite"
 import { Schema } from "effect"
-import { CREDENTIAL_DATABASE_PARTS, CREDENTIAL_INTEGRATION, CREDENTIAL_QUERY, OMNIROUTE_URL } from "./constants"
+import {
+  CREDENTIAL_DATABASE_PARTS,
+  CREDENTIAL_INTEGRATION,
+  CREDENTIAL_QUERY,
+  INFERENCE_URL_ENVIRONMENT,
+  OMNIROUTE_URL,
+} from "./constants"
 import { CREDENTIAL_ROW, STORED_CREDENTIAL } from "./schemas"
 
 export function credentialDatabasePath(): string {
@@ -11,6 +17,9 @@ export function credentialDatabasePath(): string {
 }
 
 export function assertInferenceUrl(url: string): void {
+  if (url.length === 0) {
+    throw new Error(`Set ${INFERENCE_URL_ENVIRONMENT} to the provider's https base URL; the live run fails closed.`)
+  }
   const parsed = new URL(url)
   const expected = new URL(OMNIROUTE_URL)
   if (parsed.protocol !== "https:") {

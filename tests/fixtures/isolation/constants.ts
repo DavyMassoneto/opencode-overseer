@@ -45,7 +45,8 @@ export const LINUX_SYSTEM_CONFIG_DIRECTORY = "/etc/opencode"
 
 export const DIRECTORY_LINK_TYPE: LinkType = process.platform === WINDOWS_PLATFORM ? "junction" : "dir"
 
-export const OMNIROUTE_URL = "https://inference.example/v1"
+export const INFERENCE_URL_ENVIRONMENT = "VIGIA_TEST_INFERENCE_URL"
+export const OMNIROUTE_URL = process.env.VIGIA_TEST_INFERENCE_URL ? process.env.VIGIA_TEST_INFERENCE_URL : ""
 export const OMNIROUTE_KEY_ENVIRONMENT = "OMNIROUTE_API_KEY"
 export const CREDENTIAL_INTEGRATION = "omniroute"
 export const CREDENTIAL_DATABASE_PARTS = [".local", "share", "opencode", "opencode.db"]

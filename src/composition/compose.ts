@@ -2,7 +2,7 @@ import {
   confirmBlocking,
   createReviewIntegration,
   deliverNotice,
-  type HookRegistration,
+  type EventReader,
   ignoreFailure,
   REVIEW_KEY,
   readEvents,
@@ -11,14 +11,16 @@ import {
   resolveForegroundOptions,
   resolveReviewOptions,
 } from "#vigia/integration"
-import { createForeground, type Foreground } from "#vigia/modules"
-import { type MaybeReviewIntegration, type VigiaCleanup, type VigiaHost } from "./types"
+import { createForeground, type Foreground, type Notice } from "#vigia/modules"
+import { attachHooks, createLifecycle, deferTask, stopLifecycle } from "./lifecycle"
+import { type MaybeReviewIntegration, type VigiaCleanup, type VigiaHost, type VigiaLifecycle } from "./types"
 
 export function compose(host: VigiaHost): VigiaCleanup {
   const resolution = resolveForegroundOptions(host.options)
   if (resolution.kind !== "resolved") {
     return stopNothing
   }
+  const lifecycle = createLifecycle()
   const review = reviewOf(host)
   const controller = new AbortController()
   const foreground = createForeground(
@@ -28,24 +30,26 @@ export function compose(host: VigiaHost): VigiaCleanup {
         return { cancel: () => clearTimeout(handle) }
       },
       confirm: (target) => confirmBlocking(host, target),
-      deliver: (notice) => deliverNotice(host, notice),
+      deliver: (notice) => deliverWhenLive(lifecycle, host, notice),
     },
     resolution.options,
   )
-  const reader = readEvents(host, controller.signal, foreground, review ? review.sink : null)
-  const registrations: Array<HookRegistration> = []
-  startHooks(host, foreground, review, registrations)
-  return () => {
-    controller.abort()
-    foreground.dispose()
-    reader.close()
-    if (review) {
-      review.session.stop()
-    }
-    for (const hook of registrations) {
-      hook.dispose().catch(ignoreFailure)
-    }
+  const reader = readEvents(host, controller.signal, foreground, review ? review.sink : null, () =>
+    stopLifecycle(lifecycle),
+  )
+  deferTask(lifecycle, () => closeLoad(controller, foreground, reader, review))
+  attachHooks(lifecycle, registerToolHooks(host, foreground))
+  if (review) {
+    attachHooks(lifecycle, review.register())
   }
+  return () => stopLifecycle(lifecycle)
+}
+
+function deliverWhenLive(lifecycle: VigiaLifecycle, host: VigiaHost, notice: Notice): Promise<void> {
+  if (lifecycle.stopped) {
+    return Promise.resolve()
+  }
+  return deliverNotice(host, notice)
 }
 
 function reviewOf(host: VigiaHost): MaybeReviewIntegration {
@@ -63,20 +67,17 @@ function reviewOf(host: VigiaHost): MaybeReviewIntegration {
   return null
 }
 
-function startHooks(
-  host: VigiaHost,
+function closeLoad(
+  controller: AbortController,
   foreground: Foreground,
+  reader: EventReader,
   review: MaybeReviewIntegration,
-  registrations: Array<HookRegistration>,
 ): void {
-  registerToolHooks(host, foreground)
-    .then((hooks) => registrations.push(...hooks))
-    .catch(ignoreFailure)
+  controller.abort()
+  foreground.dispose()
+  reader.close()
   if (review) {
-    review
-      .register()
-      .then((hooks) => registrations.push(...hooks))
-      .catch(ignoreFailure)
+    review.session.stop()
   }
 }
 

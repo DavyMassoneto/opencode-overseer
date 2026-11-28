@@ -17,6 +17,8 @@ export interface EventReader {
   close(): void
 }
 
+export type UnloadHandler = () => void
+
 export interface ForegroundObserver {
   observe(observation: Observation): void
 }

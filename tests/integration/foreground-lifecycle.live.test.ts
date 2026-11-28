@@ -51,6 +51,13 @@ test("a call open before the reload gets no notice while a call started after it
     expect(noticesOf(scenario.stream, NOTICE_DESCRIPTION, before).length).toBe(0)
     expect(noticesOf(scenario.stream, NOTICE_DESCRIPTION, after).length).toBe(1)
     releasePipe(scenario, 0)
+    await scenario.stream.waitFor(
+      (event) => event.type === "session.step.ended" && event.data.sessionID === oldChild,
+      "the step of the child that was blocked at the reload",
+    )
+    expect(noticesOf(scenario.stream, NOTICE_DESCRIPTION, before).length).toBe(0)
+    const info = await scenario.server.client.server.info()
+    expect(info.pid).toBe(scenario.server.pid)
     releasePipe(scenario, 1)
   } finally {
     await scenario.close()

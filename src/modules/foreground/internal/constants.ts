@@ -1,0 +1,33 @@
+export const DAY_SECONDS = 86_400
+export const MILLISECONDS = 1_000
+export const MINIMUM_DELAY_MS = 0
+export const NOTICE_MAX_CHARACTERS = 240
+export const NOTICE_ID_PREFIX = "msg_"
+export const NOTICE_ID_LENGTH = 26
+export const NOTICE_VERSION = "vigia-1"
+export const NOTICE_KIND = "foreground"
+export const NOTICE_TYPE = "shell-long"
+export const NOTICE_DESCRIPTION = "Vigia: shell longo do subagente"
+export const NOTICE_TEXT_SUBJECT = "Filho "
+export const NOTICE_TEXT_ELAPSED = ": shell em primeiro plano havia "
+export const NOTICE_TEXT_MOMENT = " s às "
+export const NOTICE_TEXT_OPERATION = ". Operação: "
+export const PHASE_SEEN = "seen"
+export const PHASE_ARMED = "armed"
+export const PHASE_TERMINAL = "terminal"
+export const PHASE_NOTIFIED = "notified"
+export const ACTION_ARM = "arm"
+export const ACTION_CANCEL = "cancel"
+export const CLASS_WAIT = "espera explícita"
+export const CLASS_CI = "acompanhamento de CI"
+export const CLASS_BUILD = "teste/build"
+export const CLASS_INSTALL = "instalação"
+export const CLASS_SHELL = "shell"
+export const UTC_TIME_START = 11
+export const UTC_TIME_END = 19
+export const WAIT_PATTERN = /(?:^|[;\n&|]\s*)\s*(?:start-sleep\b|sleep\s+\d|timeout(?:\.exe)?\s+\/t\s+\d)/i
+export const CI_PATTERN = /(?:^|[;\n&|]\s*)\s*gh\s+run\s+watch\b/i
+export const INSTALL_PATTERN =
+  /(?:^|[;\n&|]\s*)\s*(?:npm|pnpm|bun|yarn|pip|pip3|uv|winget|choco|dotnet)\s+(?:install|ci|add|restore)\b/i
+export const BUILD_PATTERN =
+  /(?:^|[;\n&|]\s*)\s*(?:(?:npm|bun|pnpm|yarn)\s+(?:run\s+)?(?:test|build|typecheck|validate|check|lint)|(?:cargo|dotnet|go)\s+(?:test|build)|pytest|vitest|cmake|tsc|npx\s+(?:vitest|tsc|playwright))\b/i

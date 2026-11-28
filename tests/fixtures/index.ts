@@ -4,6 +4,7 @@ import { type OpenCodeClient, type OpenCodeEvent } from "@opencode/client"
 import { Schema } from "effect"
 import { createTestSession, PROBE_RECORD_SCHEMA, type ProbeRecordShape, promptSession } from "./opencode"
 
+export * from "./foreground"
 export * from "./isolation"
 export * from "./opencode"
 export * from "./windows"

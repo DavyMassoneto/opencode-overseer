@@ -100,3 +100,17 @@ Com o processo do filho bloqueado no pipe, `ctx.session.context({sessionID})` de
 - Promoção de shell para background e `session.tool.success` com `metadata.status === "running"`.
 - Categoria de erro para credencial inválida (401/403) e para aborto por `signal`.
 - Custo/tokens por chamada de `generate.text`.
+
+## Fase 1 — o que o mecanismo A acrescentou de medição
+
+Execução: `npm run test:live -- foreground-` (quatro arquivos, limiar de 2 s na configuração de teste; 6 s no caso de recarga). Identificadores e caminhos removidos; nomes de campo preservados.
+
+- **O evento `session.synthetic` não é entregue ao plugin.** Nenhum registro de `session.synthetic` apareceu em nenhuma execução (fase 0 e fase 1). A mensagem sintética é observável como `session.inbox.enqueued` com `data.item.type === "synthetic"`, `data.inboxID` e `data.item.payload.{text,description,metadata}`, seguida de `session.inbox.delivered` com o mesmo `inboxID`. Estado: **ausente** para o evento; **observado** pelo inbox.
+- **Entrega a partir de um timer, fora de hook.** `ctx.session.synthetic({sessionID, id, text, description, metadata, delivery: "steer", resume: true})` chamado do retorno de um `setTimeout` do plugin acordou o pai ocioso e ele respondeu, com o filho ainda bloqueado no pipe. Estado: **observado** (`foreground-delivery`).
+- **A tripla pode vir do fluxo de eventos.** `session.tool.input.started` traz `data.{sessionID, assistantMessageID, id, name}`; `session.tool.called` traz `data.{sessionID, assistantMessageID, id, input, executed}` sem o nome da ferramenta; `execute.before` traz `tool`, `codemode` e `input`. Com os três, `(childID, messageID, callID)` e o nome fecham sem depender do hook chegar primeiro. Estado: **observado**.
+- **`shell.created.data.info.id` e `session.tool.progress.data.metadata.shellID` coincidem** (`sh_…`) e o relógio é `shell.created.data.info.time.started`. Estado: **confirmado** em fase 1.
+- **`ctx.session.context()` mostra a mesma parte `running`** durante o bloqueio, com o `id` da chamada. Estado: **confirmado**.
+- **Recarga.** `client.location.reload()` encerra as instâncias (`location.shutdown`, cleanup) e reexecuta `setup`; uma chamada aberta antes da recarga não é rearmada e uma chamada nova depois dela avisa normalmente. Estado: **observado** (`foreground-lifecycle`).
+- **Pai excluído.** Apagar a sessão pai antes do vencimento produziu zero avisos. Estado: **observado**; não foi distinguido se o silêncio veio do cancelamento pelo evento ou da confirmação que devolveu 404.
+- **Não produzido nesta fase:** promoção de shell em primeiro plano para background (`session.tool.success` com `metadata.status === "running"` e o mesmo `shellID`); permissão pendente por mais tempo que o limiar seguida de processo curto (`ask` aprovado `once`); interrupção da sessão filha; delegação em dois níveis (o modelo de teste não delegou de novo a partir do filho) e Code Mode ao vivo (fechado por decisão 2, coberto só no redutor).
+- **Diagnóstico de carga do plugin.** Com `plugins: [{ "package": "<diretório>" }]` o servidor registra `msg="loading plugin"` e, quando o `setup` lança, `level=WARN message="failed to load plugin" plugin.id=davy121.vigia`. Não há outro canal do plugin para o teste.

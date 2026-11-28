@@ -130,13 +130,12 @@ function withToolFinished(state: ReviewWorkState, event: ToolFinishedEvent): Rev
     status: event.status,
     output: event.output,
   }
-  const next: ReviewWorkState = {
+  return {
     ...state,
     counted,
     calls: state.calls + 1,
     events: appendEvent(state.events, call),
   }
-  return cutAfterStep(next)
 }
 
 function withTextFinished(state: ReviewWorkState, event: TextFinishedEvent): ReviewWorkState {

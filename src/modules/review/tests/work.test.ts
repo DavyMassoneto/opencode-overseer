@@ -1,5 +1,5 @@
 import { expect, test } from "vitest"
-import { initialWorkState } from "../internal"
+import { initialWorkState, type ReviewEvent } from "../internal"
 import {
   applied,
   automationEnqueued,
@@ -46,15 +46,15 @@ test("a repeated step id is counted once", () => {
   expect(applied(startedState(WIDE, "delegation"), [repeated, repeated]).work).toBe(100)
 })
 
-test("the call threshold closes a window with no token work", () => {
-  const state = applied(startedState(thresholds(1_000, 2), "delegation"), [
-    toolFinished("msg_a1", "call-1", "shell"),
-    toolFinished("msg_a1", "call-1", "shell"),
-    toolFinished("msg_a1", "call-2", "read"),
-  ])
-  expect(state.windows.length).toBe(1)
-  expect(state.windows[0]?.reason).toBe("threshold")
-  expect(state.windows[0]?.events.length).toBe(2)
+test("eighty finished calls inside one step close nothing until the step ends", () => {
+  const events: Array<ReviewEvent> = []
+  for (let index = 1; index <= 80; index += 1) {
+    events.push(toolFinished("msg_a1", `call-${String(index)}`, "shell"))
+  }
+  const open = applied(startedState(thresholds(40_000, 80), "delegation"), events)
+  expect([open.windows.length, open.calls]).toEqual([0, 80])
+  const closed = applied(open, [stepEnded("step-1", "msg_a1", tokens(0, 1, 0, 0))])
+  expect(closed.windows.map((item) => [item.reason, item.events.length])).toEqual([["threshold", 80]])
 })
 
 test("the token threshold closes a window with a single step", () => {

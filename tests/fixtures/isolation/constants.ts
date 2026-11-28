@@ -1,4 +1,11 @@
-export const SCRATCH_ROOT = "C:\\vigia-scratch"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+
+export const DEFAULT_SCRATCH_FOLDER = "opencode-vigia-scratch"
+
+export const SCRATCH_ROOT = process.env.VIGIA_TEST_SCRATCH
+  ? process.env.VIGIA_TEST_SCRATCH
+  : join(tmpdir(), DEFAULT_SCRATCH_FOLDER)
 
 export const LOOPBACK_HOST = "127.0.0.1"
 

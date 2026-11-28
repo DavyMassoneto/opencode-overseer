@@ -1,4 +1,4 @@
-import { SOURCE_USER, ZERO_COUNT } from "./constants"
+import { MINIMUM_PENDING_CALLS, REASON_OBJECTIVE, SOURCE_USER, ZERO_COUNT } from "./constants"
 import {
   type InboxCancelledEvent,
   type InboxDeliveredEvent,
@@ -8,6 +8,7 @@ import {
   type PendingInbox,
   type ReviewWorkState,
 } from "./types"
+import { closeWindow } from "./windows"
 
 export function enqueueInbox(state: ReviewWorkState, event: InboxEnqueuedEvent): ReviewWorkState {
   const pending: PendingInbox = { text: event.text, source: event.source }
@@ -49,11 +50,17 @@ function objectiveAfter(current: MaybeObjective, messageID: string, text: string
 
 function startGeneration(state: ReviewWorkState, objective: Objective): ReviewWorkState {
   return {
-    ...state,
+    ...closedPending(state),
     objective,
     work: ZERO_COUNT,
     calls: ZERO_COUNT,
     events: [],
-    windows: [],
   }
+}
+
+function closedPending(state: ReviewWorkState): ReviewWorkState {
+  if (state.calls >= MINIMUM_PENDING_CALLS) {
+    return closeWindow(state, REASON_OBJECTIVE)
+  }
+  return state
 }

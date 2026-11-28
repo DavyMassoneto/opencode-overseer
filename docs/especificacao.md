@@ -14,7 +14,7 @@ Elegível: filho com pai confirmado, tool `shell` direta, `codemode === false`, 
 
 ## Aviso B — possível desvio
 
-O plugin mede trabalho por filho e por objetivo e abre uma janela no primeiro passo concluído com 40.000 tokens estimados ou 80 chamadas terminais desde o corte; em idle, 20.000 ou 40. Uma janela congelada é consumida uma vez, com no máximo uma inferência em voo por filho. O juiz recebe a instrução fixa, a delegação inicial e a última orientação, as instruções atribuíveis quando expostas e os eventos da janela com ferramenta, entrada, status, cabeça e cauda da saída e texto do assistente, redigidos antes de truncar. A saída é um único JSON: `{"status":"clear"}`, `{"status":"insufficient"}` ou `{"status":"finding","code":"scope|constraint|repeat|verification","evidence":["e1"],"reason":"…"}`, com a razão em uma linha de até 240 caracteres. O aviso é montado localmente, apresenta a razão como citação não confiável e cita os IDs reais das mensagens; tem no máximo 600 caracteres, mantém todos esses IDs e encurta apenas a citação já redigida e escapada, nunca no meio de um escape. Sem achado válido, silêncio. Circuito em memória: 401/403 ou modelo ausente abre imediatamente; três falhas transitórias consecutivas também. Deadline único de 60 s da consulta; resultado tardio é descartado.
+O plugin mede trabalho por filho e por objetivo e abre uma janela no primeiro passo concluído com 40.000 tokens estimados ou 80 chamadas terminais desde o corte; em idle, quando há ao menos uma chamada terminal ainda fora de janela. Quando uma nova instrução substitui a delegação, fecha antes uma janela com as chamadas terminais ainda fora de janela, julgada contra a delegação antiga. Uma janela congelada é consumida uma vez, com no máximo uma inferência em voo por filho. O juiz recebe a instrução fixa, a delegação inicial e a última orientação, as instruções atribuíveis quando expostas e os eventos da janela com ferramenta, entrada, status, cabeça e cauda da saída e texto do assistente, redigidos antes de truncar. A saída é um único JSON: `{"status":"clear"}`, `{"status":"insufficient"}` ou `{"status":"finding","code":"scope|constraint|repeat|verification","evidence":["e1"],"reason":"…"}`, com a razão em uma linha de até 240 caracteres. O aviso é montado localmente, apresenta a razão como citação não confiável e cita os IDs reais das mensagens; tem no máximo 600 caracteres, mantém todos esses IDs e encurta apenas a citação já redigida e escapada, nunca no meio de um escape. Sem achado válido, silêncio. Circuito em memória: 401/403 ou modelo ausente abre imediatamente; três falhas transitórias consecutivas também. Deadline único de 60 s da consulta; resultado tardio é descartado.
 
 ## Opções
 
@@ -26,8 +26,8 @@ O plugin mede trabalho por filho e por objetivo e abre uma janela no primeiro pa
 | `foreground.thresholdSeconds` | inteiro positivo em segundos, convertido em ms ≤ 2.147.483.647 | `120`; recusa zero, fração, negativo, overflow e outro tipo. |
 | `review.enabled` | boolean | Ativo somente com `review.model` válido; omitido com modelo válido equivale a ativo; outro tipo invalida B. |
 | `review.model` | string `providerID/modelID`, separada na primeira `/` | Sem padrão. Ausente deixa B inativo; malformado ou fora do catálogo efetivo deixa B inativo com diagnóstico, sem fallback. |
-| `review.workTokens` | inteiro positivo | `40000`; idle: `max(1, ceil(valor/2))`. |
-| `review.toolCalls` | inteiro positivo | `80`; idle: `max(1, ceil(valor/2))`. |
+| `review.workTokens` | inteiro positivo | `40000`. |
+| `review.toolCalls` | inteiro positivo | `80`. |
 | `review.maxPromptBytes` | inteiro positivo em bytes UTF-8 do prompt inteiro | `16384` até o replay aprovar outro valor; erro de tipo ou faixa invalida B. |
 | `review.maxNoticesPerObjective` | inteiro positivo | `3` por filho e objetivo. |
 

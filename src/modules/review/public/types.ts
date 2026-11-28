@@ -8,6 +8,7 @@ export type {
   FindingCandidate,
   FindingCode,
   FindingVerdict,
+  InstructionsPort,
   JudgeAnswer,
   JudgeFailureCategory,
   JudgePort,

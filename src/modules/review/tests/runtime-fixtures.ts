@@ -8,6 +8,7 @@ import {
   type DiagnosticRecord,
   type FindingCandidate,
   type FindingCode,
+  findingsOf,
   initialScheduleState,
   initialWorkState,
   type JudgeFailureCategory,
@@ -16,6 +17,7 @@ import {
   type ReviewReduction,
   type ReviewScheduleState,
   type ReviewWorkState,
+  type SentFinding,
   type WindowClosedInput,
   withInferenceOutcome,
   withWindowClosed,
@@ -102,6 +104,26 @@ export function startedWith(
 ): ReviewReduction {
   const state = scheduled(emptySchedule(maxNoticesPerObjective), childID, objectiveKey)
   return closed(state, childID, parentID, windowOf(objectiveKey, REF_ONE))
+}
+
+export function waitingRefsOf(state: ReviewScheduleState, childID: string): ReadonlyArray<string> {
+  const child = state.children.get(childID)
+  if (!child) {
+    return []
+  }
+  const refs: Array<string> = []
+  for (const window of child.waiting) {
+    refs.push(...window.events.map((item) => item.ref))
+  }
+  return refs
+}
+
+export function sentOf(state: ReviewScheduleState, childID: string, objectiveKey: string): ReadonlyArray<SentFinding> {
+  const child = state.children.get(childID)
+  if (!child) {
+    return []
+  }
+  return findingsOf(child.findings, objectiveKey)
 }
 
 export function silentOutcome(state: ReviewScheduleState, childID: string, objectiveKey: string): ReviewReduction {

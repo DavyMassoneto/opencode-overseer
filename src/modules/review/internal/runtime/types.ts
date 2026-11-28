@@ -63,6 +63,8 @@ export type DeliveryPort = (notice: ReviewNotice) => Promise<void>
 
 export type ParentPort = (childID: string) => Promise<MaybeParentID>
 
+export type InstructionsPort = (childID: string) => string
+
 export type DiagnosticPort = (record: DiagnosticRecord) => void
 
 export interface DiagnosticRecord {
@@ -87,6 +89,7 @@ export interface ReviewPorts {
   judge: JudgePort
   delivery: DeliveryPort
   parent: ParentPort
+  instructions: InstructionsPort
   diagnostic: DiagnosticPort
 }
 
@@ -97,7 +100,9 @@ export interface ReviewRunConfig {
   maxNoticesPerObjective: number
 }
 
-export type MaybeObjectiveKey = string | null
+export type FindingsByObjective = ReadonlyMap<string, ReadonlyArray<SentFinding>>
+
+export type WaitingWindows = ReadonlyArray<ClosedWindow>
 
 export type MaybeClosedWindow = ClosedWindow | null
 
@@ -105,9 +110,9 @@ export interface ChildReviewState {
   childID: string
   parentID: MaybeParentID
   work: ReviewWorkState
-  findings: ReadonlyArray<SentFinding>
+  findings: FindingsByObjective
   inFlight: boolean
-  waiting: MaybeClosedWindow
+  waiting: WaitingWindows
 }
 
 export interface ReviewScheduleState {

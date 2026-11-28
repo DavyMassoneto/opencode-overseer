@@ -1,4 +1,11 @@
-import { HALF_DIVISOR, MINIMUM_WINDOW_COUNT, REASON_IDLE, REASON_THRESHOLD, REF_PREFIX, ZERO_COUNT } from "./constants"
+import {
+  MINIMUM_PENDING_CALLS,
+  MINIMUM_WINDOW_COUNT,
+  REASON_IDLE,
+  REASON_THRESHOLD,
+  REF_PREFIX,
+  ZERO_COUNT,
+} from "./constants"
 import {
   type ClosedWindow,
   type CollectedEvent,
@@ -25,11 +32,8 @@ export function stepCutReason(thresholds: WorkThresholds, work: number, calls: n
   return null
 }
 
-export function idleCutReason(thresholds: WorkThresholds, work: number, calls: number): MaybeCutReason {
-  if (work >= halfAtLeastOne(thresholds.workTokens)) {
-    return REASON_IDLE
-  }
-  if (calls >= halfAtLeastOne(thresholds.toolCalls)) {
+export function idleCutReason(calls: number): MaybeCutReason {
+  if (calls >= MINIMUM_PENDING_CALLS) {
     return REASON_IDLE
   }
   return null
@@ -54,12 +58,4 @@ export function closeWindow(state: ReviewWorkState, reason: CutReason): ReviewWo
     events: [],
     windows: [...state.windows, window],
   }
-}
-
-function halfAtLeastOne(value: number): number {
-  const half = Math.ceil(value / HALF_DIVISOR)
-  if (half < MINIMUM_WINDOW_COUNT) {
-    return MINIMUM_WINDOW_COUNT
-  }
-  return half
 }

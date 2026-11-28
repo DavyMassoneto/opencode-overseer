@@ -3,12 +3,12 @@ import { SYNTHETIC_DELIVERY, SYNTHETIC_RESUME } from "../constants"
 import { type ReviewOptionsValues } from "../options"
 import { readParentID } from "../session-target"
 import { type OpenCodeHost, type PluginEvent } from "../types"
-import { DIAGNOSTIC_OPTIONS_KIND, DIAGNOSTIC_PREFIX } from "./constants"
+import { DIAGNOSTIC_OPTIONS_KIND, DIAGNOSTIC_PREFIX, EMPTY_TEXT } from "./constants"
 import { registerContextHook } from "./context-observer"
 import { createJudge } from "./generate-text"
 import { idleOf, initialInbox } from "./inbox"
 import { consumeReviewEvent } from "./normalize-review-event"
-import { type ReviewEventSink, type ReviewIntegration } from "./types"
+import { type ReviewEventSink, type ReviewInbox, type ReviewIntegration } from "./types"
 
 export function createReviewIntegration(host: OpenCodeHost, options: ReviewOptionsValues): ReviewIntegration {
   const judge = createJudge(host, options.model)
@@ -25,6 +25,7 @@ export function createReviewIntegration(host: OpenCodeHost, options: ReviewOptio
       judge: judge.port,
       delivery: (notice: ReviewNotice) => deliverReviewNotice(host, notice),
       parent: (childID: string) => readParentID(host, childID),
+      instructions: (childID: string) => instructionsOf(inbox, childID),
       diagnostic: (record: DiagnosticRecord) => writeDiagnostic(record),
     },
   )
@@ -59,6 +60,14 @@ async function deliverReviewNotice(host: OpenCodeHost, notice: ReviewNotice): Pr
 
 function writeDiagnostic(record: DiagnosticRecord): void {
   console.warn(`${DIAGNOSTIC_PREFIX}${record.kind}: ${record.message}`)
+}
+
+function instructionsOf(inbox: ReviewInbox, sessionID: string): string {
+  const text = inbox.instructions.get(sessionID)
+  if (typeof text === "string") {
+    return text
+  }
+  return EMPTY_TEXT
 }
 
 export function reportOptionsDiagnostic(key: string, reason: string): void {

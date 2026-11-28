@@ -1,4 +1,4 @@
-import { DECISION_ADMIT, decideFinding, type SentFinding, sentFinding } from "../verdict"
+import { DECISION_ADMIT, decideFinding, sentFinding } from "../verdict"
 import { type ClosedWindow } from "../work"
 import { closedCircuit, recordJudgeOutcome } from "./circuit"
 import {
@@ -14,7 +14,16 @@ import {
   ONE,
   ZERO,
 } from "./constants"
-import { childOf, coalescedWindow, objectiveKeyOf, putChild, releasedState } from "./state"
+import {
+  childOf,
+  consumedWaiting,
+  findingsOf,
+  firstWaiting,
+  putChild,
+  queuedWindow,
+  releasedState,
+  withFinding,
+} from "./state"
 import {
   type AbortInferenceAction,
   type ChildReviewState,
@@ -28,6 +37,7 @@ import {
   type ReviewReduction,
   type ReviewScheduleState,
   type StartInferenceAction,
+  type WaitingWindows,
   type WindowClosedInput,
   type WorkInput,
   type WriteDiagnosticAction,
@@ -38,27 +48,19 @@ export function initialScheduleState(config: ReviewConfig): ReviewScheduleState 
 }
 
 export function withWork(state: ReviewScheduleState, input: WorkInput): ReviewReduction {
-  const child = childOf(state, input.childID)
-  if (objectiveKeyOf(child.work) === objectiveKeyOf(input.work)) {
-    return { state: putChild(state, { ...child, work: input.work }), actions: [] }
-  }
-  const restarted: ChildReviewState = { ...child, work: input.work, findings: [], waiting: null }
-  if (child.inFlight) {
-    return { state: putChild(state, restarted), actions: [abortAction(child.childID)] }
-  }
-  return { state: putChild(state, restarted), actions: [] }
+  return { state: putChild(state, { ...childOf(state, input.childID), work: input.work }), actions: [] }
 }
 
 export function withWindowClosed(state: ReviewScheduleState, input: WindowClosedInput): ReviewReduction {
   const child: ChildReviewState = { ...childOf(state, input.childID), parentID: input.parentID }
   const parentID = input.parentID
-  const stale = input.window.objectiveKey !== objectiveKeyOf(child.work)
-  const capped = state.circuit.open || child.findings.length >= state.config.maxNoticesPerObjective
-  if (stale || capped || typeof parentID !== "string") {
+  const sent = findingsOf(child.findings, input.window.objectiveKey)
+  const capped = state.circuit.open || sent.length >= state.config.maxNoticesPerObjective
+  if (typeof parentID !== "string" || capped) {
     return { state: putChild(state, child), actions: [] }
   }
   if (child.inFlight || state.inFlight >= MAX_IN_FLIGHT_PER_INSTANCE) {
-    const waiting = coalescedWindow(child.waiting, input.window)
+    const waiting = queuedWindow(child.waiting, input.window)
     return { state: putChild(state, { ...child, waiting }), actions: [] }
   }
   return startInference(state, child, input.window, parentID)
@@ -70,9 +72,6 @@ export function withInferenceOutcome(state: ReviewScheduleState, input: Inferenc
     return { state, actions: [] }
   }
   const released = releasedState(state, child)
-  if (input.objectiveKey !== objectiveKeyOf(child.work)) {
-    return promote(released)
-  }
   if (input.kind === INPUT_INFERENCE_ABSTAINED) {
     return promote(released)
   }
@@ -126,7 +125,7 @@ function startInference(
     objectiveKey: window.objectiveKey,
     window,
   }
-  const started: ChildReviewState = { ...child, parentID, inFlight: true, waiting: null }
+  const started: ChildReviewState = { ...child, parentID, inFlight: true }
   return { state: { ...putChild(state, started), inFlight: state.inFlight + ONE }, actions: [action] }
 }
 
@@ -148,15 +147,23 @@ function failureReduction(state: ReviewScheduleState, category: JudgeFailureCate
 function findingReduction(state: ReviewScheduleState, input: InferenceFindingInput): ReviewReduction {
   const succeeded = successState(state)
   const child = childOf(succeeded, input.childID)
-  const decision = decideFinding(input.candidate, child.findings, succeeded.config.maxNoticesPerObjective)
+  const previous = findingsOf(child.findings, input.objectiveKey)
+  const decision = decideFinding(input.candidate, previous, succeeded.config.maxNoticesPerObjective)
   if (decision !== DECISION_ADMIT) {
     return promote(succeeded)
   }
-  const findings: ReadonlyArray<SentFinding> = [...child.findings, sentFinding(input.candidate, input.notice.id)]
+  const finding = sentFinding(input.candidate, input.notice.id)
+  const findings = withFinding(child.findings, input.objectiveKey, finding)
   const recorded = putChild(succeeded, { ...child, findings })
   const action: DeliverNoticeAction = { kind: ACTION_DELIVER_NOTICE, childID: child.childID, notice: input.notice }
   const promoted = promote(recorded)
   return { state: promoted.state, actions: [action, ...promoted.actions] }
+}
+
+function promotableWaiting(config: ReviewConfig, child: ChildReviewState): WaitingWindows {
+  return child.waiting.filter((window) => {
+    return findingsOf(child.findings, window.objectiveKey).length < config.maxNoticesPerObjective
+  })
 }
 
 function promote(state: ReviewScheduleState): ReviewReduction {
@@ -165,18 +172,25 @@ function promote(state: ReviewScheduleState): ReviewReduction {
   for (const entry of state.children.values()) {
     const child = next.children.get(entry.childID)
     if (child) {
-      const waiting = child.waiting
-      const parentID = child.parentID
-      const room = !next.circuit.open && next.inFlight < MAX_IN_FLIGHT_PER_INSTANCE
-      const allowed = !child.inFlight && room && child.findings.length < next.config.maxNoticesPerObjective
-      if (waiting && typeof parentID === "string" && allowed) {
-        const reduction = startInference(next, child, waiting, parentID)
-        next = reduction.state
-        actions.push(...reduction.actions)
-      }
+      const reduction = promoteChild(next, child)
+      next = reduction.state
+      actions.push(...reduction.actions)
     }
   }
   return { state: next, actions }
+}
+
+function promoteChild(state: ReviewScheduleState, child: ChildReviewState): ReviewReduction {
+  const waiting = promotableWaiting(state.config, child)
+  const kept: ChildReviewState = { ...child, waiting }
+  const window = firstWaiting(waiting)
+  const parentID = kept.parentID
+  const room = !state.circuit.open && state.inFlight < MAX_IN_FLIGHT_PER_INSTANCE
+  if (!window || typeof parentID !== "string" || kept.inFlight || !room) {
+    return { state: putChild(state, kept), actions: [] }
+  }
+  const started = { ...kept, waiting: consumedWaiting(waiting) }
+  return startInference(state, started, window, parentID)
 }
 
 function abortAction(childID: string): AbortInferenceAction {

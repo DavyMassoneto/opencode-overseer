@@ -64,7 +64,7 @@ export interface CollectedEvent {
   event: WorkEvent
 }
 
-export type CutReason = "threshold" | "idle"
+export type CutReason = "threshold" | "idle" | "objective"
 
 export type MaybeCutReason = CutReason | null
 

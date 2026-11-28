@@ -13,6 +13,7 @@ const CHILD_ID = "ses_child-forget"
 const PARENT_ID = "ses_parent-forget"
 const OBJECTIVE_KEY = "msg_objective-forget"
 const MESSAGE_ID = "msg_message-forget"
+const INSTRUCTION_TEXT = "Regras do filho: responda em uma linha."
 
 const OPTIONS: ReviewOptions = {
   model: { providerID: "provider", modelID: "model" },
@@ -77,6 +78,7 @@ function recordedPorts(recorder: Recorder, called: Gate, aborted: Gate): ReviewP
       recorder.delivered.push(notice)
     },
     parent: async (_childID: string) => PARENT_ID,
+    instructions: (_childID: string) => "",
     diagnostic: (record: DiagnosticRecord) => {
       recorder.diagnostics.push(record)
     },
@@ -116,5 +118,42 @@ test("forget of the child aborts its inference and delivers nothing", async () =
   expect(recorder.aborted).toBe(true)
   expect(recorder.delivered).toHaveLength(0)
   expect(recorder.diagnostics).toHaveLength(0)
+  review.stop()
+})
+
+test("the instructions captured for the child appear in the prompt of its window", async () => {
+  const called = gate()
+  let prompt = ""
+  const ports: ReviewPorts = {
+    judge: (request: JudgeRequest, _signal: AbortSignal) => {
+      prompt = request.prompt
+      called.resolve()
+      return new Promise<JudgeAnswer>(() => {})
+    },
+    delivery: async (_notice: ReviewNotice) => {},
+    parent: async (_childID: string) => PARENT_ID,
+    instructions: (_childID: string) => INSTRUCTION_TEXT,
+    diagnostic: (_record: DiagnosticRecord) => {},
+  }
+  const review = createReview(OPTIONS, ports)
+  observe(review, { kind: "inbox-enqueued", inboxID: "inbox-instructions", source: "user", text: "delegation" })
+  observe(review, { kind: "inbox-delivered", inboxID: "inbox-instructions", messageID: OBJECTIVE_KEY })
+  observe(review, {
+    kind: "tool-finished",
+    messageID: MESSAGE_ID,
+    callID: "call-instructions",
+    tool: "shell",
+    input: "{}",
+    status: "completed",
+    output: "ok",
+  })
+  observe(review, {
+    kind: "step-ended",
+    stepID: "step-instructions",
+    messageID: MESSAGE_ID,
+    tokens: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0 },
+  })
+  await timeoutAfter(called.promise, "the judge call", 5_000)
+  expect(prompt).toContain(INSTRUCTION_TEXT)
   review.stop()
 })

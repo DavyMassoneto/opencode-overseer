@@ -19,10 +19,16 @@ import {
 
 export function promptFor(
   config: ReviewRunConfig,
+  instructions: string,
   findings: ReadonlyArray<SentFinding>,
   window: ClosedWindow,
 ): PromptResult {
-  const input: PromptInput = { window, findings: findings.map(findingOf), maxPromptBytes: config.maxPromptBytes }
+  const input: PromptInput = {
+    window,
+    instructions,
+    findings: findings.map(findingOf),
+    maxPromptBytes: config.maxPromptBytes,
+  }
   return buildPrompt(input)
 }
 

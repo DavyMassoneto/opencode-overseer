@@ -56,7 +56,7 @@ For example: `Filho ses_child: shell em primeiro plano havia 2 s às 05:30:00Z. 
 
 With `review.model` set, a judge model reads a window of the child's work and the parent receives a notice only when the judge reports a possible deviation with evidence. The rest of the time the review is silent.
 
-A window closes on the first finished step that brings the child to `review.workTokens` estimated new tokens or `review.toolCalls` finished tool calls since the last cut; when the child goes idle, it closes on half of either value, rounded up and at least 1. A frozen window is judged once, and at most one judge call is in flight per child. The judge receives the delegation (the initial one and the latest), the instructions the child received and the window's events: for each event the tool name, the input, the status, the head and the tail of the output and the assistant text, with obvious secret patterns removed before truncation and the whole prompt bounded by `review.maxPromptBytes`.
+A window closes on the first finished step that brings the child to `review.workTokens` estimated new tokens or `review.toolCalls` finished tool calls since the last cut; when the child goes idle, it closes if at least one finished tool call is not yet in a window. When a new instruction replaces the delegation, a window closes first for the finished tool calls of the old delegation that were not yet in a window, and that window is judged against the old delegation. A frozen window is judged once, and at most one judge call is in flight per child. The judge receives the delegation (the initial one and the latest), the instructions the child received and the window's events: for each event the tool name, the input, the status, the head and the tail of the output and the assistant text, with obvious secret patterns removed before truncation and the whole prompt bounded by `review.maxPromptBytes`.
 
 The notice is built by the plugin, in Portuguese, from a validated judgement:
 
@@ -89,8 +89,8 @@ A judgement with no finding — `clear`, `insufficient`, an unreadable answer or
 | `foreground.thresholdSeconds` | integer, seconds, from 1 to 2147483 | `120` | zero, a fraction, a negative number, more than 2147483 or another type disables the foreground notice |
 | `review.enabled` | boolean | active only with a valid `review.model`; omitted with a valid model means active | another type disables the review |
 | `review.model` | string `providerID/modelID`, split at the first `/` | none | omitted leaves the review inactive; malformed or not in the server's catalog leaves it inactive, with one local diagnostic, and no fallback to another model |
-| `review.workTokens` | positive integer | `40000`; on idle `max(1, ceil(value / 2))` | disables the review |
-| `review.toolCalls` | positive integer | `80`; on idle `max(1, ceil(value / 2))` | disables the review |
+| `review.workTokens` | positive integer | `40000` | disables the review |
+| `review.toolCalls` | positive integer | `80` | disables the review |
 | `review.maxPromptBytes` | positive integer, UTF-8 bytes of the whole prompt | `16384`; the smallest value approved between `16384` and `49152` becomes the default | a type or range error disables the review |
 | `review.maxNoticesPerObjective` | positive integer | `3`, per child and objective | disables the review |
 

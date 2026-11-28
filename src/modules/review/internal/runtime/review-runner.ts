@@ -26,6 +26,7 @@ import {
 import { abortInference, forgetSession } from "./deletion"
 import { judgeCall, promptFor } from "./judge-call"
 import { initialScheduleState, withInferenceOutcome, withUnload, withWindowClosed, withWork } from "./schedule"
+import { findingsOf } from "./state"
 import {
   type InferenceOutcomeInput,
   type JudgeCallResult,
@@ -117,8 +118,9 @@ async function applyAction(runtime: RunnerRuntime, action: ReviewAction): Promis
 
 async function runInference(runtime: RunnerRuntime, action: StartInferenceAction): Promise<void> {
   const child = runtime.schedule.children.get(action.childID)
-  const findings = child ? child.findings : []
-  const prompt = promptFor(runtime.config, findings, action.window)
+  const findings = child ? findingsOf(child.findings, action.window.objectiveKey) : []
+  const instructions = runtime.ports.instructions(action.childID)
+  const prompt = promptFor(runtime.config, instructions, findings, action.window)
   if (prompt.kind === OUTCOME_BUILT) {
     await judgeInference(runtime, action, prompt.prompt)
   } else {

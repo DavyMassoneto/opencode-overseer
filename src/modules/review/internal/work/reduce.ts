@@ -167,7 +167,7 @@ function withIdle(state: ReviewWorkState): ReviewWorkState {
   if (!state.objective) {
     return state
   }
-  const reason = idleCutReason(state.thresholds, state.work, state.calls)
+  const reason = idleCutReason(state.calls)
   if (!reason) {
     return state
   }

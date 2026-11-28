@@ -88,7 +88,7 @@ A judgement with no finding — `clear`, `insufficient`, an unreadable answer or
 | `foreground.enabled` | boolean | `true` | another type disables the foreground notice |
 | `foreground.thresholdSeconds` | integer, seconds, from 1 to 2147483 | `120` | zero, a fraction, a negative number, more than 2147483 or another type disables the foreground notice |
 | `review.enabled` | boolean | active only with a valid `review.model`; omitted with a valid model means active | another type disables the review |
-| `review.model` | string `providerID/modelID`, split at the first `/` | none | omitted leaves the review inactive; malformed or not in the server's catalog leaves it inactive, with one local diagnostic, and no fallback to another model |
+| `review.model` | string `providerID/modelID`, split at the first `/` | none | omitted leaves the review inactive; malformed or not in the server's catalog leaves it inactive, with no fallback to another model |
 | `review.workTokens` | positive integer | `40000` | disables the review |
 | `review.toolCalls` | positive integer | `80` | disables the review |
 | `review.maxPromptBytes` | positive integer, UTF-8 bytes of the whole prompt | `49152` | a type or range error disables the review |
@@ -105,6 +105,7 @@ Setting `review.model` is the authorization to send the delegation text, the ins
 - The review is retrospective: it cannot prevent an action that already happened.
 - The plugin never interrupts the child, never changes its model and never executes commands.
 - Where the parent or the running call cannot be confirmed, the plugin stays silent.
+- A review that is inactive or failing is silent too. The plugin writes one line with `console.warn` when it stops calling the judge (model not found, authentication failure or repeated failures), but on OpenCode 2.4.2 that line was not seen in the server's output or log, and the host gives plugins no logger. The only visible sign is that no review notice arrives.
 - Delegation depth is OpenCode's own: with the default `experimental.subagent_depth` a child cannot delegate again.
 
 ## Review status

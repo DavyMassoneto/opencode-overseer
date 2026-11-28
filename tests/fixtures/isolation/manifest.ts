@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto"
-import { existsSync, lstatSync, mkdirSync } from "node:fs"
-import { isAbsolute, join, parse, relative, resolve, sep } from "node:path"
+import { existsSync, lstatSync, mkdirSync, realpathSync } from "node:fs"
+import { basename, dirname, isAbsolute, join, parse, relative, resolve, sep } from "node:path"
 import {
   APPDATA_FOLDER,
   CACHE_FOLDER,
@@ -23,6 +23,7 @@ import {
   TEMP_FOLDER,
   WORK_FOLDER,
 } from "./constants"
+import { systemConfigDirectory } from "./system-directory"
 import { type NamedPath, type PreflightDecision, type ScratchLayout } from "./types"
 
 export function planScratchLayout(root: string): ScratchLayout {
@@ -69,6 +70,21 @@ export function isInside(parent: string, candidate: string): boolean {
 
 export function isWithin(parent: string, candidate: string): boolean {
   return resolve(parent) === resolve(candidate) || isInside(parent, candidate)
+}
+
+export function canonicalPath(path: string): string {
+  const resolved = resolve(path)
+  const remainder: Array<string> = []
+  let existing = resolved
+  while (!existsSync(existing)) {
+    const parent = dirname(existing)
+    if (parent === existing) {
+      return resolved
+    }
+    remainder.unshift(basename(existing))
+    existing = parent
+  }
+  return join(realpathSync(existing), ...remainder)
 }
 
 export function layoutPaths(layout: ScratchLayout): ReadonlyArray<NamedPath> {
@@ -126,13 +142,17 @@ function checkRootAbsent(layout: ScratchLayout): ReadonlyArray<string> {
 
 function checkAncestorLinks(layout: ScratchLayout): ReadonlyArray<string> {
   const reasons: Array<string> = []
-  for (const path of ancestorPaths(layout.root)) {
+  for (const path of scratchAncestors(layout.root)) {
     const stats = lstatSync(path, { throwIfNoEntry: false })
     if (stats?.isSymbolicLink()) {
       reasons.push(`The ancestor ${path} is a link or junction.`)
     }
   }
   return reasons
+}
+
+function scratchAncestors(root: string): ReadonlyArray<string> {
+  return ancestorPaths(root).filter((path) => isWithin(SCRATCH_ROOT, path))
 }
 
 function checkAncestorConfig(layout: ScratchLayout): ReadonlyArray<string> {
@@ -148,13 +168,13 @@ function checkAncestorConfig(layout: ScratchLayout): ReadonlyArray<string> {
   return reasons
 }
 
-function checkProgramData(): ReadonlyArray<string> {
-  const programData = process.env[PROGRAM_DATA_ENVIRONMENT]
-  if (typeof programData !== "string") {
-    return [`${PROGRAM_DATA_ENVIRONMENT} is not set, so the global opencode folder cannot be checked.`]
+function checkSystemConfiguration(): ReadonlyArray<string> {
+  const directory = systemConfigDirectory(process.platform, process.env)
+  if (typeof directory !== "string") {
+    return [`${PROGRAM_DATA_ENVIRONMENT} is not set, so the machine-wide opencode folder cannot be checked.`]
   }
-  if (existsSync(join(programData, OPENCODE_APPLICATION_FOLDER))) {
-    return [`${join(programData, OPENCODE_APPLICATION_FOLDER)} exists and could add configuration to the test server.`]
+  if (existsSync(directory)) {
+    return [`${directory} exists and could add configuration to the test server.`]
   }
   return []
 }
@@ -187,7 +207,7 @@ export function validateScratchLayout(layout: ScratchLayout): PreflightDecision 
     ...checkRootAbsent(layout),
     ...checkAncestorLinks(layout),
     ...checkAncestorConfig(layout),
-    ...checkProgramData(),
+    ...checkSystemConfiguration(),
     ...checkDerivedPaths(layout),
   ]
   return { approved: reasons.length === 0, reasons }

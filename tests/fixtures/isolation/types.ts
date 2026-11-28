@@ -61,3 +61,5 @@ export interface Deferred {
 export type DeferredSettle = () => void
 
 export type MaybeString = string | null
+
+export type LinkType = "dir" | "file" | "junction"

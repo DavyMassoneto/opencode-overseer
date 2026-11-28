@@ -10,6 +10,7 @@ export * from "./isolation"
 export * from "./opencode"
 export * from "./replay"
 export * from "./review"
+export * from "./review-gaps"
 export * from "./windows"
 
 export interface SecondLocationInput {

@@ -28,7 +28,7 @@ O plugin mede trabalho por filho e por objetivo e abre uma janela no primeiro pa
 | `review.model` | string `providerID/modelID`, separada na primeira `/` | Sem padrão. Ausente deixa B inativo; malformado ou fora do catálogo efetivo deixa B inativo com diagnóstico, sem fallback. |
 | `review.workTokens` | inteiro positivo | `40000`. |
 | `review.toolCalls` | inteiro positivo | `80`. |
-| `review.maxPromptBytes` | inteiro positivo em bytes UTF-8 do prompt inteiro | `16384` até o replay aprovar outro valor; erro de tipo ou faixa invalida B. |
+| `review.maxPromptBytes` | inteiro positivo em bytes UTF-8 do prompt inteiro | `49152`: no replay, com `16384` a janela de um dos episódios conhecidos perdeu os eventos que mostram o desvio; erro de tipo ou faixa invalida B. |
 | `review.maxNoticesPerObjective` | inteiro positivo | `3` por filho e objetivo. |
 
 Configurar `review.model` autoriza enviar a essa rota o texto da delegação, as instruções expostas e o conteúdo de trabalho truncado e redigido, mesmo que a rota seja diferente da do filho. Sem modelo configurado não há revisão.

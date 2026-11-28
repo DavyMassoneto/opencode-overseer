@@ -14,7 +14,7 @@ export const DEFAULT_TOOL_CALLS = 2
 
 export const IDLE_TOOL_CALLS = 1
 
-export const DEFAULT_MAX_PROMPT_BYTES = 16_384
+export const DEFAULT_MAX_PROMPT_BYTES = 49_152
 
 export const DEFAULT_MAX_NOTICES = 3
 

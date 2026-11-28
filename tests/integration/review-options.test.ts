@@ -8,7 +8,7 @@ test("with a valid model and no other option the review is active with the defau
     model: { providerID: "omniroute", modelID: "cc/claude-haiku-5-5" },
     workTokens: 40_000,
     toolCalls: 80,
-    maxPromptBytes: 16_384,
+    maxPromptBytes: 49_152,
     maxNoticesPerObjective: 3,
   })
 })

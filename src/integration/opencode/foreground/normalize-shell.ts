@@ -2,6 +2,7 @@ import { type Observation } from "#vigia/modules"
 import { type MaybeObservation, type PluginEvent } from "../types"
 import {
   COMMAND_INPUT_KEY,
+  LOCATION_SHUTDOWN_EVENT,
   RUNNING_METADATA_STATUS,
   SESSION_CREATED_EVENT,
   SESSION_DELETED_EVENT,
@@ -113,8 +114,23 @@ function observationOfSession(event: PluginEvent, directory: string): MaybeObser
   return null
 }
 
+function observationOfShutdown(event: PluginEvent, directory: string): MaybeObservation {
+  if (event.type !== LOCATION_SHUTDOWN_EVENT) {
+    return null
+  }
+  const location = event.location
+  if (!location) {
+    return null
+  }
+  if (location.directory !== directory) {
+    return null
+  }
+  return { kind: "unload", at: Date.now() }
+}
+
 export function observationOfEvent(event: PluginEvent, directory: string): MaybeObservation {
   const candidates = [
+    observationOfShutdown(event, directory),
     observationOfSession(event, directory),
     observationOfToolStart(event),
     observationOfCalled(event),

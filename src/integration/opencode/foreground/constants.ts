@@ -2,6 +2,8 @@ export const SESSION_CREATED_EVENT = "session.created"
 
 export const SESSION_DELETED_EVENT = "session.deleted"
 
+export const LOCATION_SHUTDOWN_EVENT = "location.shutdown"
+
 export const TOOL_INPUT_STARTED_EVENT = "session.tool.input.started"
 
 export const TOOL_CALLED_EVENT = "session.tool.called"

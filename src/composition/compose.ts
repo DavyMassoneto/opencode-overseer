@@ -3,27 +3,57 @@ import {
   createReviewIntegration,
   deliverNotice,
   type EventReader,
+  type ForegroundObserver,
   ignoreFailure,
   REVIEW_KEY,
+  type Resolution,
   readEvents,
   registerToolHooks,
   reportOptionsDiagnostic,
   resolveForegroundOptions,
   resolveReviewOptions,
 } from "#vigia/integration"
-import { createForeground, type Foreground, type Notice } from "#vigia/modules"
+import { createForeground, type Notice } from "#vigia/modules"
 import { attachHooks, createLifecycle, deferTask, stopLifecycle } from "./lifecycle"
-import { type MaybeReviewIntegration, type VigiaCleanup, type VigiaHost, type VigiaLifecycle } from "./types"
+import {
+  type MaybeForeground,
+  type MaybeReviewIntegration,
+  type VigiaCleanup,
+  type VigiaHost,
+  type VigiaLifecycle,
+} from "./types"
 
 export function compose(host: VigiaHost): VigiaCleanup {
   const resolution = resolveForegroundOptions(host.options)
-  if (resolution.kind !== "resolved") {
+  const lifecycle = createLifecycle()
+  const review = reviewOf(host, lifecycle)
+  const foreground = foregroundOf(host, lifecycle, resolution)
+  if (!foreground && !review) {
     return stopNothing
   }
-  const lifecycle = createLifecycle()
-  const review = reviewOf(host)
   const controller = new AbortController()
-  const foreground = createForeground(
+  let observer: ForegroundObserver = { observe: ignoreFailure }
+  if (foreground) {
+    observer = foreground
+  }
+  const reader = readEvents(host, controller.signal, observer, review ? review.sink : null, () =>
+    stopLifecycle(lifecycle),
+  )
+  deferTask(lifecycle, () => closeLoad(controller, foreground, reader, review))
+  if (foreground) {
+    attachHooks(lifecycle, registerToolHooks(host, foreground))
+  }
+  if (review) {
+    attachHooks(lifecycle, review.register())
+  }
+  return () => stopLifecycle(lifecycle)
+}
+
+function foregroundOf(host: VigiaHost, lifecycle: VigiaLifecycle, resolution: Resolution): MaybeForeground {
+  if (resolution.kind !== "resolved") {
+    return null
+  }
+  return createForeground(
     {
       schedule: (callback, delayMs) => {
         const handle = setTimeout(callback, delayMs)
@@ -34,15 +64,6 @@ export function compose(host: VigiaHost): VigiaCleanup {
     },
     resolution.options,
   )
-  const reader = readEvents(host, controller.signal, foreground, review ? review.sink : null, () =>
-    stopLifecycle(lifecycle),
-  )
-  deferTask(lifecycle, () => closeLoad(controller, foreground, reader, review))
-  attachHooks(lifecycle, registerToolHooks(host, foreground))
-  if (review) {
-    attachHooks(lifecycle, review.register())
-  }
-  return () => stopLifecycle(lifecycle)
 }
 
 function deliverWhenLive(lifecycle: VigiaLifecycle, host: VigiaHost, notice: Notice): Promise<void> {
@@ -52,14 +73,14 @@ function deliverWhenLive(lifecycle: VigiaLifecycle, host: VigiaHost, notice: Not
   return deliverNotice(host, notice)
 }
 
-function reviewOf(host: VigiaHost): MaybeReviewIntegration {
+function reviewOf(host: VigiaHost, lifecycle: VigiaLifecycle): MaybeReviewIntegration {
   const resolution = resolveReviewOptions(host.options)
   if (resolution.kind === "rejected") {
     reportOptionsDiagnostic(resolution.key ? resolution.key : REVIEW_KEY, resolution.reason)
   }
   if (resolution.kind === "active" && resolution.options) {
     try {
-      return createReviewIntegration(host, resolution.options)
+      return createReviewIntegration(host, resolution.options, () => !lifecycle.stopped)
     } catch {
       ignoreFailure()
     }
@@ -69,12 +90,14 @@ function reviewOf(host: VigiaHost): MaybeReviewIntegration {
 
 function closeLoad(
   controller: AbortController,
-  foreground: Foreground,
+  foreground: MaybeForeground,
   reader: EventReader,
   review: MaybeReviewIntegration,
 ): void {
   controller.abort()
-  foreground.dispose()
+  if (foreground) {
+    foreground.dispose()
+  }
   reader.close()
   if (review) {
     review.session.stop()

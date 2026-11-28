@@ -3,6 +3,8 @@ import { type HookRegistration, type PluginEvent } from "../types"
 
 export type MaybeSessionID = string | null
 
+export type LivenessCheck = () => boolean
+
 export type InboxSourceName = "user" | "synthetic" | "automation"
 
 export interface PendingText {

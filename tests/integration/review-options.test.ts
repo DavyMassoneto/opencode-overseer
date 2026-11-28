@@ -103,6 +103,23 @@ test("an invalid review block leaves the foreground module resolved", () => {
   expect(resolution.options.thresholdMs).toBe(2_000)
 })
 
+test("a disabled or invalid foreground leaves the review active when its model is valid", () => {
+  const raw = { foreground: { enabled: false }, review: { model: "provider/model" } }
+  expect(resolveForegroundOptions(raw).kind).toBe("rejected")
+  expect(resolveReviewOptions(raw).kind).toBe("active")
+  const invalid = { foreground: { thresholdSeconds: 0 }, review: { model: "provider/model" } }
+  expect(resolveForegroundOptions(invalid).kind).toBe("rejected")
+  expect(resolveReviewOptions(invalid).kind).toBe("active")
+})
+
+test("a review that is off, invalid or without a model leaves the foreground resolved", () => {
+  for (const review of [{ enabled: false, model: "provider/model" }, { model: "provider" }, { enabled: true }]) {
+    const raw = { foreground: { thresholdSeconds: 2 }, review }
+    expect(resolveReviewOptions(raw).kind).not.toBe("active")
+    expect(resolveForegroundOptions(raw).kind).toBe("resolved")
+  }
+})
+
 test("an unknown root key still rejects the plugin options", () => {
   expect(resolveForegroundOptions({ unknown: { enabled: true } }).kind).toBe("rejected")
   expect(resolveReviewOptions({ unknown: { enabled: true } }).kind).toBe("rejected")

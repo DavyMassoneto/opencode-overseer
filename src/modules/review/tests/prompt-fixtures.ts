@@ -2,13 +2,12 @@ import {
   type BuiltPrompt,
   type ClosedWindow,
   type CollectedEvent,
+  PROMPT_PREFIX,
   type PreviousFinding,
   type PromptInput,
   type PromptResult,
   type ReviewWorkState,
 } from "../internal"
-
-export const BLOCK_OPEN = "{"
 
 export function toolEvent(
   ref: string,
@@ -62,5 +61,5 @@ export function firstWindow(state: ReviewWorkState): ClosedWindow {
 }
 
 export function jsonBlockOf(prompt: string): string {
-  return prompt.slice(prompt.indexOf(BLOCK_OPEN))
+  return prompt.slice(PROMPT_PREFIX.length)
 }

@@ -8,9 +8,13 @@ import { registerContextHook } from "./context-observer"
 import { createJudge } from "./generate-text"
 import { idleOf, initialInbox } from "./inbox"
 import { consumeReviewEvent } from "./normalize-review-event"
-import { type ReviewEventSink, type ReviewInbox, type ReviewIntegration } from "./types"
+import { type LivenessCheck, type ReviewEventSink, type ReviewInbox, type ReviewIntegration } from "./types"
 
-export function createReviewIntegration(host: OpenCodeHost, options: ReviewOptionsValues): ReviewIntegration {
+export function createReviewIntegration(
+  host: OpenCodeHost,
+  options: ReviewOptionsValues,
+  live: LivenessCheck,
+): ReviewIntegration {
   const judge = createJudge(host, options.model)
   const inbox = initialInbox()
   const session = createReview(
@@ -23,7 +27,7 @@ export function createReviewIntegration(host: OpenCodeHost, options: ReviewOptio
     },
     {
       judge: judge.port,
-      delivery: (notice: ReviewNotice) => deliverReviewNotice(host, notice),
+      delivery: (notice: ReviewNotice) => deliverReviewNoticeWhenLive(host, live, notice),
       parent: (childID: string) => readParentID(host, childID),
       instructions: (childID: string) => instructionsOf(inbox, childID),
       diagnostic: (record: DiagnosticRecord) => writeDiagnostic(record),
@@ -38,6 +42,13 @@ export function createReviewIntegration(host: OpenCodeHost, options: ReviewOptio
     sink,
     register: () => registerContextHook(host, inbox),
   }
+}
+
+function deliverReviewNoticeWhenLive(host: OpenCodeHost, live: LivenessCheck, notice: ReviewNotice): Promise<void> {
+  if (!live()) {
+    return Promise.resolve()
+  }
+  return deliverReviewNotice(host, notice)
 }
 
 async function deliverReviewNotice(host: OpenCodeHost, notice: ReviewNotice): Promise<void> {

@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer"
 import { expect, test } from "vitest"
-import { buildPrompt, type CollectedEvent, FOLLOW_UP_TEXT, INSTRUCTION_TEXT } from "../internal"
+import { buildPrompt, CONTRACT_TEXT, type CollectedEvent, FOLLOW_UP_TEXT, INSTRUCTION_TEXT } from "../internal"
 import {
   applied,
   compacted,
@@ -27,14 +27,17 @@ import {
 const DELEGATION = "Entregar o relatório de vendas em CSV"
 const WIDE_LIMIT = 4_096
 
-test("the prompt opens with the fixed instruction and the follow-up before a JSON block", () => {
+test("the prompt opens with the fixed instruction, the contract and the follow-up before a JSON block", () => {
   const window = windowOf(DELEGATION, DELEGATION, [
     textEvent("e1", "msg_a1", "vou ler o arquivo pedido"),
     toolEvent("e2", "msg_a1", "read", '{"filePath":"vendas.csv"}', "completed", "id,col\n1,2"),
   ])
   const built = builtOf(buildPrompt(inputOf(window, WIDE_LIMIT, [], "")))
   expect(built.prompt.startsWith(INSTRUCTION_TEXT)).toBe(true)
+  expect(built.prompt).toContain(CONTRACT_TEXT)
   expect(built.prompt).toContain(FOLLOW_UP_TEXT)
+  expect(built.prompt.indexOf(CONTRACT_TEXT)).toBeGreaterThan(INSTRUCTION_TEXT.length)
+  expect(built.prompt.indexOf(CONTRACT_TEXT)).toBeLessThan(built.prompt.indexOf(FOLLOW_UP_TEXT))
   expect(() => {
     JSON.parse(jsonBlockOf(built.prompt))
   }).not.toThrow()
@@ -73,7 +76,7 @@ test("a secret at the cut position leaves no fragment behind", () => {
   const secret = `sk-${"Ab1".repeat(7)}`
   const output = `${"x".repeat(200)} token=${secret} ${"y".repeat(200)}`
   const window = windowOf(DELEGATION, DELEGATION, [toolEvent("e1", "msg_a1", "shell", "{}", "completed", output)])
-  for (const limit of [2_000, 2_100, 2_125, 2_130, 2_140, 2_300]) {
+  for (const limit of [3_600, 3_700, 3_725, 3_730, 3_740, 3_900]) {
     const prompt = builtOf(buildPrompt(inputOf(window, limit, [], ""))).prompt
     expect(prompt).not.toContain("sk-")
     expect(prompt).not.toContain("Ab1Ab1")

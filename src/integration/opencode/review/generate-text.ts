@@ -64,7 +64,7 @@ async function gateAllows(
 async function modelIsListed(host: OpenCodeHost, model: ReviewModel): Promise<boolean> {
   try {
     const response = await host.model.list()
-    return response.data.some((info) => info.providerID === model.providerID && info.modelID === model.modelID)
+    return response.data.some((info) => info.providerID === model.providerID && info.id === model.modelID)
   } catch {
     return false
   }

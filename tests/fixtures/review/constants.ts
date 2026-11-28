@@ -20,6 +20,8 @@ export const DEFAULT_MAX_NOTICES = 3
 
 export const DEFAULT_REVIEW_MODEL = "omniroute/cc/claude-haiku-5-5"
 
+export const SECOND_QUICK_COMMAND = "powershell.exe -NoProfile -NonInteractive -Command Write-Output vigia-second-done"
+
 export const REVIEW_OBSERVATION_WINDOW_MS = 8_000
 
 export const PIPE_TIMEOUT_MS = 90_000

@@ -134,7 +134,9 @@ async function judgeInference(runtime: RunnerRuntime, action: StartInferenceActi
   const parentID = await runtime.ports.parent(action.childID)
   if (parentID === action.parentID) {
     const result = await judgeCall(runtime.ports.judge, runtime.config, prompt, call, runtime.load)
-    settleResult(runtime, action, result)
+    if (!runtime.stopped) {
+      settleResult(runtime, action, result)
+    }
   } else {
     submitOutcome(runtime, abstained(action))
   }

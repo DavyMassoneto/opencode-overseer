@@ -40,6 +40,7 @@ import {
   VIGIA_PACKAGE_NAME,
 } from "../opencode"
 import { createFixtureCommand, FIXTURE_SCRIPT_NAME, type FixtureCommand, openReleasePipe } from "../windows"
+import { SECOND_QUICK_COMMAND } from "./constants"
 import {
   type ReviewPluginOptions,
   type ReviewScenario,
@@ -103,7 +104,7 @@ export async function startReviewScenario(input: ReviewScenarioInput): Promise<R
   const fixture = createFixtureCommand(layout.project)
   const configuration = configurationOf(
     installedPackageDirectory(layout.install, VIGIA_PACKAGE_NAME),
-    [fixture.command, QUICK_COMMAND],
+    [fixture.command, QUICK_COMMAND, SECOND_QUICK_COMMAND],
     input,
   )
   writeFileSync(layout.configFile, JSON.stringify(configuration, null, 2))

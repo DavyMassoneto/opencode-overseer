@@ -1,15 +1,8 @@
+import { resolve } from "node:path"
+import { type ModelInfo } from "@opencode/client"
 import { type ClosedWindow } from "#vigia/modules/review/public"
-import {
-  FLAG_CUTOFF,
-  FLAG_DB,
-  FLAG_EPISODES,
-  FLAG_MAX_PROMPT_BYTES,
-  FLAG_SCRATCH,
-  FLAG_TOOL_CALLS,
-  FLAG_WORK_TOKENS,
-  ONE,
-  ZERO,
-} from "./constants"
+import { KNOWN_FLAGS, ONE, ZERO } from "./constants"
+import { type JudgeModel } from "./evaluation"
 
 export function hasEvidence(window: ClosedWindow, evidence: ReadonlyArray<string>): boolean {
   const identifiers = new Set<string>()
@@ -27,28 +20,28 @@ export function hasEvidence(window: ClosedWindow, evidence: ReadonlyArray<string
 }
 
 export function isKnownFlag(flag: string): boolean {
-  if (flag === FLAG_DB) {
-    return true
+  for (const known of KNOWN_FLAGS) {
+    if (flag === known) {
+      return true
+    }
   }
-  if (flag === FLAG_SCRATCH) {
-    return true
-  }
-  if (flag === FLAG_CUTOFF) {
-    return true
-  }
-  if (flag === FLAG_EPISODES) {
-    return true
-  }
-  if (flag === FLAG_MAX_PROMPT_BYTES) {
-    return true
-  }
-  if (flag === FLAG_WORK_TOKENS) {
-    return true
-  }
-  return flag === FLAG_TOOL_CALLS
+  return false
 }
 
 export function isPositiveInteger(text: string): boolean {
   const value = Number(text)
   return Number.isInteger(value) && value > ZERO
+}
+
+export function hasModel(models: ReadonlyArray<ModelInfo>, model: JudgeModel): boolean {
+  for (const info of models) {
+    if (info.providerID === model.providerID && info.id === model.id) {
+      return true
+    }
+  }
+  return false
+}
+
+export function isSameDirectory(left: string, right: string): boolean {
+  return resolve(left).toLowerCase() === resolve(right).toLowerCase()
 }

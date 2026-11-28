@@ -195,7 +195,7 @@ export interface FreezeOutcome {
 }
 
 export interface CommandLine {
-  kind: "parsed"
+  kind: "freeze"
   databasePath: string
   scratchPath: string
   cutoff: number
@@ -211,13 +211,3 @@ export interface CommandFailure {
 }
 
 export type CommandResult = CommandLine | CommandFailure
-
-export interface FlagValues {
-  database: MaybeString
-  scratch: MaybeString
-  cutoff: MaybeString
-  episodes: MaybeString
-  workTokens: MaybeString
-  toolCalls: MaybeString
-  maxPromptBytes: ReadonlyArray<string>
-}

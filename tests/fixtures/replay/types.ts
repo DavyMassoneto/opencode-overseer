@@ -2,6 +2,8 @@ import { type DatabaseSync } from "node:sqlite"
 
 export type MaybeCallID = string | null
 
+export type MaybeFixtureWindow = string | null
+
 export interface FixtureSession {
   id: string
   parentID: MaybeCallID

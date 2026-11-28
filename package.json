@@ -24,6 +24,7 @@
     ".": "./src/entry.ts"
   },
   "imports": {
+    "#fixtures/*": "./tests/fixtures/*/index.ts",
     "#vigia/*": "./src/*/index.ts",
     "#tools/*": "./tools/*/index.ts"
   },

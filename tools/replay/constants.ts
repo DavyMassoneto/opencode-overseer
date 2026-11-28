@@ -94,6 +94,8 @@ export const UNAVAILABLE_EVENTS: ReadonlyArray<string> = [
 ]
 
 export const COMMAND_FREEZE = "freeze"
+export const COMMAND_RUN = "run"
+export const COMMAND_REPORT = "report"
 export const FLAG_DB = "--db"
 export const FLAG_SCRATCH = "--scratch"
 export const FLAG_CUTOFF = "--cutoff"
@@ -101,6 +103,14 @@ export const FLAG_EPISODES = "--episodes"
 export const FLAG_MAX_PROMPT_BYTES = "--max-prompt-bytes"
 export const FLAG_WORK_TOKENS = "--work-tokens"
 export const FLAG_TOOL_CALLS = "--tool-calls"
+export const FLAG_MANIFEST = "--manifest"
+export const FLAG_MODEL = "--model"
+export const FLAG_SET = "--set"
+export const FLAG_CONCURRENCY = "--concurrency"
+export const FLAG_ANNOTATIONS = "--annotations"
+export const FLAG_OUT = "--out"
+export const WINDOWS_FILE_NAME = "windows.jsonl"
+export const DEFAULT_CONCURRENCY = 3
 export const EXIT_OK = 0
 export const EXIT_USAGE = 1
 export const EXIT_FAILURE = 2
@@ -108,6 +118,10 @@ export const ARGUMENT_OFFSET = 2
 
 export const USAGE_TEXT =
   "uso: npm run replay -- freeze --db <arquivo> --scratch <pasta> --cutoff <epoch ms> --episodes <arquivo> --max-prompt-bytes <n> [--max-prompt-bytes <n> ...] [--work-tokens <n>] [--tool-calls <n>]"
+export const USAGE_RUN =
+  "uso: npm run replay -- run --manifest <arquivo> --model <providerID/modelID> --max-prompt-bytes <n> --set <episodes|evaluation|development> [--concurrency <n>]"
+export const USAGE_REPORT =
+  "uso: npm run replay -- report --manifest <arquivo> [--annotations <arquivo>] --out <arquivo markdown no scratch>"
 export const ERROR_UNKNOWN_COMMAND = "comando desconhecido"
 export const ERROR_MISSING_ARGUMENT = "argumento obrigatório ausente"
 export const ERROR_INVALID_NUMBER = "número inteiro positivo inválido"
@@ -124,3 +138,42 @@ export const ERROR_SEPARATOR = ": "
 export const SUMMARY_LINE = "manifesto congelado: "
 export const SUMMARY_WINDOWS = " | janelas: "
 export const SUMMARY_PROMPTS = " | prompts: "
+export const ERROR_MANIFEST_MISSING = "o arquivo de manifesto informado não existe"
+export const ERROR_MANIFEST_INVALID = "o manifesto não segue o formato congelado"
+export const ERROR_WINDOWS_MISSING = "o scratch não tem windows.jsonl; congele de novo com esta versão"
+export const ERROR_WINDOWS_INVALID = "o windows.jsonl não segue o formato congelado"
+export const ERROR_PROMPT_MISSING = "um prompt congelado do conjunto escolhido não existe"
+export const ERROR_PROMPT_HASH = "um prompt congelado não confere com o hash do manifesto"
+export const ERROR_PROMPT_DIVERGED = "o prompt congelado difere da renderização de produção da mesma janela"
+export const ERROR_SET_INVALID = "conjunto inválido; use episodes, evaluation ou development"
+export const ERROR_MODEL_INVALID = "modelo inválido; use providerID/modelID"
+export const ERROR_PROVIDER_UNSUPPORTED = "só o provedor omniroute tem credencial configurada para o run"
+export const ERROR_MANIFEST_SET_EMPTY = "o conjunto escolhido não tem janelas neste manifesto"
+export const ERROR_OUTSIDE_SCRATCH = "o arquivo de saída precisa ficar na pasta do manifesto"
+export const ERROR_ANNOTATIONS_MISSING = "o arquivo de anotações informado não existe"
+export const ERROR_ANNOTATIONS_INVALID = "o arquivo de anotações não segue o formato esperado"
+export const ERROR_LAYOUT_REFUSED = "o harness recusou o layout do servidor privado"
+export const ERROR_PREFLIGHT_REFUSED = "o preflight recusou o ambiente do servidor privado"
+export const ERROR_SERVER_INFO = "o servidor privado não confere com o manifesto do harness"
+export const ERROR_MODEL_NOT_LISTED =
+  "o modelo pedido não apareceu na lista da location do diretório global de configuração; nenhuma chamada foi feita"
+export const SUMMARY_RUN = "chamadas: "
+export const SUMMARY_SKIPPED = " | puladas: "
+export const SUMMARY_RESULTS = " | resultados: "
+export const SUMMARY_REPORT = "relatório escrito: "
+export const SUMMARY_GROUPS = " | grupos: "
+export const KNOWN_FLAGS: ReadonlyArray<string> = [
+  FLAG_DB,
+  FLAG_SCRATCH,
+  FLAG_CUTOFF,
+  FLAG_EPISODES,
+  FLAG_MAX_PROMPT_BYTES,
+  FLAG_WORK_TOKENS,
+  FLAG_TOOL_CALLS,
+  FLAG_MANIFEST,
+  FLAG_MODEL,
+  FLAG_SET,
+  FLAG_CONCURRENCY,
+  FLAG_ANNOTATIONS,
+  FLAG_OUT,
+]

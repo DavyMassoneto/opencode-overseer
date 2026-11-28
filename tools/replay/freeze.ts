@@ -13,6 +13,7 @@ import {
   EXCLUSIVE_FILE_FLAG,
   MANIFEST_FILE_NAME,
   MANIFEST_SCHEMA_VERSION,
+  NEWLINE,
   PARENT_PREFIX,
   PROMPT_DIRECTORY_NAME,
   PROMPT_FILE_SEPARATOR,
@@ -20,6 +21,7 @@ import {
   PROMPT_KIND_BUILT,
   REPOSITORY_ROOT,
   TEXT_ENCODING,
+  WINDOWS_FILE_NAME,
   ZERO,
 } from "./constants"
 import {
@@ -60,9 +62,15 @@ export function freeze(request: FreezeRequest): FreezeOutcome {
   const episodes = matchEpisodes(readEpisodes(request.episodesPath), windows)
   const selection = selectSamples(windows, episodeWindowsOf(episodes))
   const rendered = renderPrompts(request, sampledWindowsOf(selection))
+  writeWindows(request.scratchPath, windows)
   const manifest = manifestOf(request, projected, windows, episodes, selection, rendered)
   writeFileSync(manifestPath, manifestText(manifest), { encoding: TEXT_ENCODING, flag: EXCLUSIVE_FILE_FLAG })
   return { manifestPath, windows: windows.length, prompts: rendered.length }
+}
+
+function writeWindows(scratchPath: string, windows: ReadonlyArray<ReplayWindow>): void {
+  const lines = windows.map((window) => JSON.stringify({ id: window.id, window: window.window }))
+  writeFileSync(join(scratchPath, WINDOWS_FILE_NAME), lines.join(NEWLINE) + NEWLINE, TEXT_ENCODING)
 }
 
 function manifestOf(

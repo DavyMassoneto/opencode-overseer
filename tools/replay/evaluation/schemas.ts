@@ -46,7 +46,7 @@ export const CLOSED_WINDOW = Schema.Struct({
   objectiveKey: Schema.String,
   initial: Schema.String,
   latest: Schema.String,
-  reason: Schema.Union([Schema.Literal("threshold"), Schema.Literal("idle")]),
+  reason: Schema.Union([Schema.Literal("threshold"), Schema.Literal("idle"), Schema.Literal("objective")]),
   events: Schema.Array(COLLECTED_EVENT),
 })
 

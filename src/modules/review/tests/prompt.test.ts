@@ -51,9 +51,9 @@ test("the serialized prompt respects the byte bound with multi-byte characters a
     toolEvent("e1", "msg_a1", "shell", '{"cmd":"echo ç"}', "completed", body),
     textEvent("e2", "msg_a2", body),
   ])
-  const built = builtOf(buildPrompt(inputOf(window, 3_000, [], "")))
-  expect(Buffer.byteLength(built.prompt, "utf8")).toBeLessThanOrEqual(3_000)
-  expect(Buffer.byteLength(built.prompt, "utf8")).toBeGreaterThan(2_400)
+  const built = builtOf(buildPrompt(inputOf(window, 3_700, [], "")))
+  expect(Buffer.byteLength(built.prompt, "utf8")).toBeLessThanOrEqual(3_700)
+  expect(Buffer.byteLength(built.prompt, "utf8")).toBeGreaterThan(3_100)
   expect(() => {
     JSON.parse(jsonBlockOf(built.prompt))
   }).not.toThrow()
@@ -76,7 +76,7 @@ test("a secret at the cut position leaves no fragment behind", () => {
   const secret = `sk-${"Ab1".repeat(7)}`
   const output = `${"x".repeat(200)} token=${secret} ${"y".repeat(200)}`
   const window = windowOf(DELEGATION, DELEGATION, [toolEvent("e1", "msg_a1", "shell", "{}", "completed", output)])
-  for (const limit of [3_600, 3_700, 3_725, 3_730, 3_740, 3_900]) {
+  for (const limit of [4_300, 4_400, 4_425, 4_430, 4_440, 4_600]) {
     const prompt = builtOf(buildPrompt(inputOf(window, limit, [], ""))).prompt
     expect(prompt).not.toContain("sk-")
     expect(prompt).not.toContain("Ab1Ab1")
@@ -124,7 +124,7 @@ test("a window that does not fit keeps an ordered, evenly spread sample and coun
     events.push(toolEvent(`e${index + 1}`, `msg_${index + 1}`, "shell", "{}", "completed", "z".repeat(400)))
   }
   const window = windowOf(DELEGATION, DELEGATION, events)
-  const built = builtOf(buildPrompt(inputOf(window, 2_400, [], "")))
+  const built = builtOf(buildPrompt(inputOf(window, 3_100, [], "")))
   expect(built.coverage.events).toBe(40)
   expect(built.coverage.included).toBe(built.references.length)
   expect(built.coverage.omitted).toBe(40 - built.coverage.included)

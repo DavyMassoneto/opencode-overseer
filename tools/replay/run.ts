@@ -31,7 +31,8 @@ export async function runJudge(request: RunRequest): Promise<RunSummary> {
   const runtime = await startJudgeServer(request.model)
   let produced: ReadonlyArray<WindowResult> = []
   try {
-    const context = contextOf(runtime, request, scratchPath, frozen, initialFindings(existing, windows))
+    const own = existing.filter((result) => result.model === key.model && result.maxPromptBytes === key.maxPromptBytes)
+    const context = contextOf(runtime, request, scratchPath, frozen, initialFindings(own, windows))
     produced = await executePending(context, pending)
   } finally {
     await stopJudgeServer(runtime)

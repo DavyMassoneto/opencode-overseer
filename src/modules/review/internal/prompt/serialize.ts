@@ -6,7 +6,6 @@ import {
   WORK_TOOL_CALL,
 } from "../work"
 import {
-  BODY_FIELD_COUNT,
   EMPTY_TEXT,
   EVIDENCE_OBSERVED,
   EVIDENCE_SAID,
@@ -16,8 +15,8 @@ import {
   PROMPT_PREFIX,
   PROMPT_ZERO_COUNT,
   STEP_ONE,
-  TOOL_CALL_FIELD_COUNT,
 } from "./constants"
+import { fieldsOf, pickEvents, shortenedOf } from "./picked"
 import { redactSecrets } from "./redact"
 import {
   basePayloadBytes,
@@ -125,42 +124,6 @@ function partsOf(input: PromptInput): PayloadParts {
   }
 }
 
-function pickEvents(
-  events: ReadonlyArray<PreparedEvent>,
-  indexes: ReadonlyArray<number>,
-): ReadonlyArray<PreparedEvent> {
-  const picked: Array<PreparedEvent> = []
-  for (const index of indexes) {
-    const event = events[index]
-    if (event) {
-      picked.push(event)
-    }
-  }
-  return picked
-}
-
-function fieldsOf(events: ReadonlyArray<PreparedEvent>): number {
-  let total = PROMPT_ZERO_COUNT
-  for (const event of events) {
-    if (event.kind === WORK_TOOL_CALL) {
-      total += TOOL_CALL_FIELD_COUNT
-    } else {
-      total += BODY_FIELD_COUNT
-    }
-  }
-  return total
-}
-
-function shortenedOf(recorded: ReadonlyArray<RecordedEvent>): number {
-  let shortened = PROMPT_ZERO_COUNT
-  for (const item of recorded) {
-    if (item.truncated) {
-      shortened += STEP_ONE
-    }
-  }
-  return shortened
-}
-
 function assemble(
   parts: PayloadParts,
   events: ReadonlyArray<PreparedEvent>,
@@ -200,9 +163,18 @@ export function buildPrompt(input: PromptInput): PromptResult {
     return unjudgeable(events.length)
   }
   const sizes = events.map((event) => utf8Bytes(JSON.stringify(recordOf(event, PROMPT_ZERO_COUNT).record)))
-  const count = maximumSampleCount(sizes, eventBytes)
-  if (count < MINIMUM_INCLUDED_EVENTS) {
-    return unjudgeable(events.length)
+  let room = eventBytes
+  while (room > PROMPT_ZERO_COUNT) {
+    const count = maximumSampleCount(sizes, room)
+    if (count < MINIMUM_INCLUDED_EVENTS) {
+      return unjudgeable(events.length)
+    }
+    const built = assemble(parts, events, sizes, count, room)
+    const excess = utf8Bytes(built.prompt) - input.maxPromptBytes
+    if (excess <= PROMPT_ZERO_COUNT) {
+      return built
+    }
+    room -= excess
   }
-  return assemble(parts, events, sizes, count, eventBytes)
+  return unjudgeable(events.length)
 }

@@ -8,6 +8,7 @@ export * from "./foreground"
 export * from "./foreground-gaps"
 export * from "./isolation"
 export * from "./opencode"
+export * from "./review"
 export * from "./windows"
 
 export interface SecondLocationInput {

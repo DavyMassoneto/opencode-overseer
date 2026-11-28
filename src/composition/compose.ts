@@ -1,20 +1,25 @@
 import {
   confirmBlocking,
+  createReviewIntegration,
   deliverNotice,
   type HookRegistration,
   ignoreFailure,
+  REVIEW_KEY,
   readEvents,
   registerToolHooks,
+  reportOptionsDiagnostic,
   resolveForegroundOptions,
+  resolveReviewOptions,
 } from "#vigia/integration"
-import { createForeground } from "#vigia/modules"
-import { type VigiaCleanup, type VigiaHost } from "./types"
+import { createForeground, type Foreground } from "#vigia/modules"
+import { type MaybeReviewIntegration, type VigiaCleanup, type VigiaHost } from "./types"
 
 export function compose(host: VigiaHost): VigiaCleanup {
   const resolution = resolveForegroundOptions(host.options)
   if (resolution.kind !== "resolved") {
     return stopNothing
   }
+  const review = reviewOf(host)
   const controller = new AbortController()
   const foreground = createForeground(
     {
@@ -27,18 +32,51 @@ export function compose(host: VigiaHost): VigiaCleanup {
     },
     resolution.options,
   )
-  const reader = readEvents(host, controller.signal, foreground)
+  const reader = readEvents(host, controller.signal, foreground, review ? review.sink : null)
   const registrations: Array<HookRegistration> = []
-  registerToolHooks(host, foreground)
-    .then((hooks) => registrations.push(...hooks))
-    .catch(ignoreFailure)
+  startHooks(host, foreground, review, registrations)
   return () => {
     controller.abort()
     foreground.dispose()
     reader.close()
+    if (review) {
+      review.session.stop()
+    }
     for (const hook of registrations) {
       hook.dispose().catch(ignoreFailure)
     }
+  }
+}
+
+function reviewOf(host: VigiaHost): MaybeReviewIntegration {
+  const resolution = resolveReviewOptions(host.options)
+  if (resolution.kind === "rejected") {
+    reportOptionsDiagnostic(resolution.key ? resolution.key : REVIEW_KEY, resolution.reason)
+  }
+  if (resolution.kind === "active" && resolution.options) {
+    try {
+      return createReviewIntegration(host, resolution.options)
+    } catch {
+      ignoreFailure()
+    }
+  }
+  return null
+}
+
+function startHooks(
+  host: VigiaHost,
+  foreground: Foreground,
+  review: MaybeReviewIntegration,
+  registrations: Array<HookRegistration>,
+): void {
+  registerToolHooks(host, foreground)
+    .then((hooks) => registrations.push(...hooks))
+    .catch(ignoreFailure)
+  if (review) {
+    review
+      .register()
+      .then((hooks) => registrations.push(...hooks))
+      .catch(ignoreFailure)
   }
 }
 

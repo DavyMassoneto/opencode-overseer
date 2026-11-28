@@ -26,7 +26,7 @@ test("zero, negative, fractional, overflowing and mistyped thresholds are reject
 })
 
 test("an unknown key at the root rejects the plugin options", () => {
-  expect(resolveForegroundOptions({ review: { enabled: true } }).kind).toBe("rejected")
+  expect(resolveForegroundOptions({ unknown: { enabled: true } }).kind).toBe("rejected")
 })
 
 test("an unknown key inside the section rejects the module", () => {

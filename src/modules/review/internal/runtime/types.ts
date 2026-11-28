@@ -208,6 +208,7 @@ export type RunnerTask = () => Promise<void>
 
 export interface ReviewSession {
   observe(observation: ReviewObservation): void
+  forget(sessionID: string): void
   stop(): void
 }
 

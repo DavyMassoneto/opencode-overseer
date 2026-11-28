@@ -1,5 +1,6 @@
 export * from "./circuit"
 export * from "./constants"
+export * from "./deletion"
 export * from "./judge-call"
 export * from "./review-runner"
 export * from "./schedule"

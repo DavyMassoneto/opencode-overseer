@@ -23,6 +23,7 @@ import {
   RESULT_FAILURE,
   RESULT_TEXT,
 } from "./constants"
+import { abortInference, forgetSession } from "./deletion"
 import { judgeCall, promptFor } from "./judge-call"
 import { initialScheduleState, withInferenceOutcome, withUnload, withWindowClosed, withWork } from "./schedule"
 import {
@@ -58,6 +59,7 @@ export function createRunner(ports: ReviewPorts, config: ReviewRunConfig): Revie
   }
   return {
     observe: (observation: ReviewObservation) => observe(runtime, observation),
+    forget: (sessionID: string) => forgetSession(runtime, sessionID),
     stop: () => stopRunner(runtime),
   }
 }
@@ -103,20 +105,13 @@ async function applyActions(runtime: RunnerRuntime, actions: ReadonlyArray<Revie
 
 async function applyAction(runtime: RunnerRuntime, action: ReviewAction): Promise<void> {
   if (action.kind === ACTION_ABORT_INFERENCE) {
-    abortCall(runtime, action.childID)
+    abortInference(runtime, action.childID)
   } else if (action.kind === ACTION_DELIVER_NOTICE) {
     await runtime.ports.delivery(action.notice)
   } else if (action.kind === ACTION_WRITE_DIAGNOSTIC) {
     runtime.ports.diagnostic(action.record)
   } else {
     runInference(runtime, action).catch(() => Promise.resolve())
-  }
-}
-
-function abortCall(runtime: RunnerRuntime, childID: string): void {
-  const call = runtime.calls.get(childID)
-  if (call) {
-    call.abort()
   }
 }
 

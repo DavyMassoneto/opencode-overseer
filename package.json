@@ -1,6 +1,6 @@
 {
   "name": "@davy121/opencode-overseer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "OpenCode v2 server plugin: timely evidence to the delegating agent that a child call keeps blocking it or that the delegated work drifted from the objective",
   "keywords": [
     "opencode",

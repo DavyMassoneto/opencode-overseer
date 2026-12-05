@@ -29,7 +29,7 @@ test("a shell call that waited for a permission longer than the threshold and th
     middleModel: HAIKU_MODEL,
   })
   try {
-    const asking = await newSession(scenario, scenario.layout.project, "vigia gaps permission parent")
+    const asking = await newSession(scenario, scenario.layout.project, "overseer gaps permission parent")
     await promptAgent(scenario, asking, delegationOf(scenario.askedCommand))
     const child = await waitForChild(scenario.stream, asking)
     const asked = await scenario.stream.waitFor(
@@ -51,7 +51,7 @@ test("a shell call that waited for a permission longer than the threshold and th
     )
     expect(startedBefore.length).toBe(0)
 
-    const marker = await newSession(scenario, scenario.layout.project, "vigia gaps permission marker")
+    const marker = await newSession(scenario, scenario.layout.project, "overseer gaps permission marker")
     await promptAgent(scenario, marker, delegationOf(fixtureCommand(scenario, 0)))
     await waitForArrival(scenario, 0)
     const markerNotice = await waitForNotice({

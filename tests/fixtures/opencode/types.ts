@@ -61,8 +61,8 @@ export interface ProviderMap {
 }
 
 export interface AgentMap {
-  "vigia-test-parent": AgentConfiguration
-  "vigia-test-child": AgentConfiguration
+  "overseer-test-parent": AgentConfiguration
+  "overseer-test-child": AgentConfiguration
 }
 
 export interface TestConfiguration {

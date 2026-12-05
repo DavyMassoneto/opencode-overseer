@@ -26,6 +26,7 @@ import {
   installedPackageDirectory,
   MODEL_CONTEXT_LIMIT,
   MODEL_OUTPUT_LIMIT,
+  OVERSEER_PACKAGE_NAME,
   opencodeBinaryPath,
   PARENT_AGENT_ID,
   type PermissionRule,
@@ -34,7 +35,6 @@ import {
   startEventStream,
   startServer,
   stopServer,
-  VIGIA_PACKAGE_NAME,
 } from "../opencode"
 import { createFixtureCommand, FIXTURE_SCRIPT_NAME, type FixtureCommand, openReleasePipe } from "../windows"
 import { ASKED_COMMAND, MIDDLE_AGENT_ID, PEER_PACKAGES, SUBAGENT_DEPTH } from "./constants"
@@ -136,7 +136,7 @@ export async function startGapScenario(input: GapScenarioInput): Promise<GapScen
     input.blockingCalls,
   )
   const configuration = configurationOf(
-    installedPackageDirectory(layout.install, VIGIA_PACKAGE_NAME),
+    installedPackageDirectory(layout.install, OVERSEER_PACKAGE_NAME),
     commandSet(fixtures),
     input,
   )

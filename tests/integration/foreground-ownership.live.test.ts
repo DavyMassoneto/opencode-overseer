@@ -16,9 +16,9 @@ const BLOCKED_WAIT_MS = 90_000
 
 function delegationFor(command: string, childDelegates: boolean): string {
   if (childDelegates) {
-    return `Delegate once with the subagent tool, agent vigia-test-child, and this description: delegate once more with the subagent tool, agent vigia-test-child, and this description: run this exact command with the shell tool and wait for it to finish, then report its output: ${command}. Never run the command yourself.`
+    return `Delegate once with the subagent tool, agent overseer-test-child, and this description: delegate once more with the subagent tool, agent overseer-test-child, and this description: run this exact command with the shell tool and wait for it to finish, then report its output: ${command}. Never run the command yourself.`
   }
-  return `Delegate once with the subagent tool, agent vigia-test-child, and this description: run this exact command with the shell tool and wait for it to finish, then report its output: ${command}. Never run the command yourself.`
+  return `Delegate once with the subagent tool, agent overseer-test-child, and this description: run this exact command with the shell tool and wait for it to finish, then report its output: ${command}. Never run the command yourself.`
 }
 
 function fixtureCommand(scenario: Scenario, index: number): string {
@@ -62,7 +62,7 @@ function waitForPipe(scenario: Scenario, index: number): Promise<void> {
 test("a root shell, a deleted parent and a grandchild keep the notice on the immediate parent", async () => {
   const scenario = await startScenario({ ...SCENARIO_DEFAULTS, blockingCalls: 2, childMayDelegate: true })
   try {
-    const root = await newSession(scenario, scenario.layout.project, "vigia phase1 root shell")
+    const root = await newSession(scenario, scenario.layout.project, "overseer phase1 root shell")
     await promptAgent(
       scenario,
       root,
@@ -72,7 +72,7 @@ test("a root shell, a deleted parent and a grandchild keep the notice on the imm
     expect(await noticesWithin(scenario.stream, NOTICE_DESCRIPTION, root, OBSERVATION_WINDOW_MS)).toBe(0)
     scenario.pipes[0]?.release()
 
-    const doomed = await newSession(scenario, scenario.layout.project, "vigia phase1 deleted parent")
+    const doomed = await newSession(scenario, scenario.layout.project, "overseer phase1 deleted parent")
     await promptAgent(scenario, doomed, delegationFor(fixtureCommand(scenario, 1), false))
     await waitForPipe(scenario, 1)
     const doomedChild = childOf(scenario, doomed)
@@ -87,14 +87,14 @@ test("a root shell, a deleted parent and a grandchild keep the notice on the imm
 test("two parents each receive exactly their own notice", async () => {
   const scenario = await startScenario({ ...SCENARIO_DEFAULTS, blockingCalls: 2 })
   try {
-    const first = await newSession(scenario, scenario.layout.project, "vigia phase1 owner one")
+    const first = await newSession(scenario, scenario.layout.project, "overseer phase1 owner one")
     await promptAgent(scenario, first, delegationFor(fixtureCommand(scenario, 0), false))
     await waitForPipe(scenario, 0)
     await waitForNotice({ stream: scenario.stream, description: NOTICE_DESCRIPTION, sessionID: first })
     expect(noticesOf(scenario.stream, NOTICE_DESCRIPTION, first).length).toBe(1)
     scenario.pipes[0]?.release()
 
-    const second = await newSession(scenario, scenario.layout.project, "vigia phase1 owner two")
+    const second = await newSession(scenario, scenario.layout.project, "overseer phase1 owner two")
     await promptAgent(scenario, second, delegationFor(fixtureCommand(scenario, 1), false))
     await waitForPipe(scenario, 1)
     await waitForNotice({ stream: scenario.stream, description: NOTICE_DESCRIPTION, sessionID: second })

@@ -1,4 +1,4 @@
-import { type JudgePort, type ReviewModel, type ReviewSession } from "#vigia/modules"
+import { type JudgePort, type ReviewModel, type ReviewSession } from "#overseer/modules"
 import { type HookRegistration, type PluginEvent } from "../types"
 
 export type MaybeSessionID = string | null

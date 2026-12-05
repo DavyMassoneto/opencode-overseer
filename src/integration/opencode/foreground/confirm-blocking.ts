@@ -1,4 +1,4 @@
-import { type Confirmation, type Target } from "#vigia/modules"
+import { type Confirmation, type Target } from "#overseer/modules"
 import { RUNNING_STATUS } from "../constants"
 import { readParentID, readPartStatus } from "../session-target"
 import { type OpenCodeHost } from "../types"

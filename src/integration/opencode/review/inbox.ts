@@ -1,5 +1,5 @@
 import { Option, Schema } from "effect"
-import { type ReviewSession } from "#vigia/modules"
+import { type ReviewSession } from "#overseer/modules"
 import { type PluginEvent } from "../types"
 import {
   AUTOMATION_KEY,

@@ -1,4 +1,4 @@
-import { type FindingCode } from "#vigia/modules/review/public"
+import { type FindingCode } from "#overseer/modules/review/public"
 
 export const OUTCOME_CLEAR = "clear"
 export const OUTCOME_INSUFFICIENT = "insufficient"
@@ -48,7 +48,7 @@ export const SET_DEVELOPMENT = "development"
 
 export const RESULTS_FILE_NAME = "results.jsonl"
 
-export const REPORT_TITLE = "# Vigia replay report"
+export const REPORT_TITLE = "# Overseer replay report"
 export const REPORT_GROUP_TITLE = "## "
 export const REPORT_GROUP_SEPARATOR = " — "
 export const REPORT_BYTES_SUFFIX = " bytes"

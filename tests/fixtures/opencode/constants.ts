@@ -11,9 +11,9 @@ export const NPM_CLI_RELATIVE_PARTS = [
 
 export const OPENCODE_VERSION = "2.4.2"
 
-export const VIGIA_PACKAGE_NAME = "@davy121/opencode-vigia"
+export const OVERSEER_PACKAGE_NAME = "@davy121/opencode-overseer"
 
-export const PROBE_PACKAGE_NAME = "@davy121/opencode-vigia-contract-probe"
+export const PROBE_PACKAGE_NAME = "@davy121/opencode-overseer-contract-probe"
 
 export const SERVE_COMMAND = "serve"
 
@@ -27,9 +27,9 @@ export const PROVIDER_ID = "omniroute"
 
 export const FIXTURE_MODEL = "omniroute/cc/claude-haiku-5-5"
 
-export const PARENT_AGENT_ID = "vigia-test-parent"
+export const PARENT_AGENT_ID = "overseer-test-parent"
 
-export const CHILD_AGENT_ID = "vigia-test-child"
+export const CHILD_AGENT_ID = "overseer-test-child"
 
 export const OPENCODE_APP_FOLDER = "opencode"
 
@@ -59,14 +59,14 @@ export const PERMISSION_SINGLE = "?"
 
 export const WILDCARD_ESCAPE = /[.+^${}()|[\]\\]/g
 
-export const INSTRUCTION_CANARY = "VIGIA-INSTRUCTION-CANARY-7f3a91"
+export const INSTRUCTION_CANARY = "OVERSEER-INSTRUCTION-CANARY-7f3a91"
 
 export const WAKE_TIMEOUT_MS = 90_000
 
 export const INSTANCE_TIMEOUT_MS = 30_000
 
-export const PROBE_WAKE_MESSAGE_ID = "msg_vigiaprobe0000000000000001"
+export const PROBE_WAKE_MESSAGE_ID = "msg_overseerprobe0000000000001"
 
-export const PROBE_BUSY_MESSAGE_ID = "msg_vigiaprobe0000000000000002"
+export const PROBE_BUSY_MESSAGE_ID = "msg_overseerprobe0000000000002"
 
-export const PROBE_BUSY_TEXT = "Vigia probe: the parent is still blocked on its subagent call."
+export const PROBE_BUSY_TEXT = "Overseer probe: the parent is still blocked on its subagent call."

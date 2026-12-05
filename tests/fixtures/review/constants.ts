@@ -1,6 +1,6 @@
-export const REVIEW_NOTICE_DESCRIPTION = "Vigia: revisar trabalho delegado"
+export const REVIEW_NOTICE_DESCRIPTION = "Overseer: revisar trabalho delegado"
 
-export const REVIEW_NOTICE_PREFIX = "Vigia: possível desvio; filho "
+export const REVIEW_NOTICE_PREFIX = "Overseer: possível desvio; filho "
 
 export const REVIEW_EVIDENCE_MARKER = "; evidências: "
 
@@ -20,7 +20,8 @@ export const DEFAULT_MAX_NOTICES = 3
 
 export const DEFAULT_REVIEW_MODEL = "omniroute/cc/claude-haiku-5-5"
 
-export const SECOND_QUICK_COMMAND = "powershell.exe -NoProfile -NonInteractive -Command Write-Output vigia-second-done"
+export const SECOND_QUICK_COMMAND =
+  "powershell.exe -NoProfile -NonInteractive -Command Write-Output overseer-second-done"
 
 export const REVIEW_OBSERVATION_WINDOW_MS = 8_000
 

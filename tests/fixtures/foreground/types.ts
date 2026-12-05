@@ -46,7 +46,7 @@ export interface ScenarioRequest {
 }
 
 export interface ScenarioMetadata {
-  vigiaProbeWake: string
+  overseerProbeWake: string
 }
 
 export interface NoticeEvent {

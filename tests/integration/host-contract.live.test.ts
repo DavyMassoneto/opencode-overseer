@@ -19,6 +19,7 @@ import {
   installArtifacts,
   installedPackageDirectory,
   OMNIROUTE_URL,
+  OVERSEER_PACKAGE_NAME,
   opencodeBinaryPath,
   openReleasePipe,
   PARENT_AGENT_ID,
@@ -37,7 +38,6 @@ import {
   startEventStream,
   startServer,
   stopServer,
-  VIGIA_PACKAGE_NAME,
   validateScratchLayout,
   WAKE_TIMEOUT_MS,
   waitForProbeRecord,
@@ -65,7 +65,7 @@ test("measures the OpenCode 2.4.2 plugin contract on a private server", async ()
 
   const fixture = createFixtureCommand(layout.project)
   const configuration = buildTestConfiguration({
-    pluginDirectory: installedPackageDirectory(layout.install, VIGIA_PACKAGE_NAME),
+    pluginDirectory: installedPackageDirectory(layout.install, OVERSEER_PACKAGE_NAME),
     probeDirectory: installedPackageDirectory(layout.install, PROBE_PACKAGE_NAME),
     probeRecords: layout.probe,
     baseUrl: OMNIROUTE_URL,
@@ -91,11 +91,11 @@ test("measures the OpenCode 2.4.2 plugin contract on a private server", async ()
   try {
     const parent = await createTestSession(server.client, {
       directory: layout.project,
-      title: "vigia phase0 parent",
+      title: "overseer phase0 parent",
       agent: PARENT_AGENT_ID,
-      metadata: { vigiaProbeWake: "true" },
+      metadata: { overseerProbeWake: "true" },
     })
-    const delegation = `Delegate once with the subagent tool, agent vigia-test-child, and this description: run this exact command with the shell tool and wait for it to finish, then report its output: ${fixture.command}. Never run the command yourself.`
+    const delegation = `Delegate once with the subagent tool, agent overseer-test-child, and this description: run this exact command with the shell tool and wait for it to finish, then report its output: ${fixture.command}. Never run the command yourself.`
     await promptSession(server.client, parent.id, delegation)
 
     const childCreated = await stream.waitFor(

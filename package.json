@@ -1,11 +1,11 @@
 {
-  "name": "@davy121/opencode-vigia",
+  "name": "@davy121/opencode-overseer",
   "version": "0.1.0",
   "description": "OpenCode v2 server plugin: timely evidence to the delegating agent that a child call keeps blocking it or that the delegated work drifted from the objective",
   "keywords": [
     "opencode",
     "opencode-plugin",
-    "vigia",
+    "overseer",
     "subagent",
     "agent"
   ],
@@ -13,11 +13,11 @@
   "author": "DavyMassoneto",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DavyMassoneto/opencode-vigia.git"
+    "url": "git+https://github.com/DavyMassoneto/opencode-overseer.git"
   },
-  "homepage": "https://github.com/DavyMassoneto/opencode-vigia#readme",
+  "homepage": "https://github.com/DavyMassoneto/opencode-overseer#readme",
   "bugs": {
-    "url": "https://github.com/DavyMassoneto/opencode-vigia/issues"
+    "url": "https://github.com/DavyMassoneto/opencode-overseer/issues"
   },
   "type": "module",
   "exports": {
@@ -25,7 +25,7 @@
   },
   "imports": {
     "#fixtures/*": "./tests/fixtures/*/index.ts",
-    "#vigia/*": "./src/*/index.ts",
+    "#overseer/*": "./src/*/index.ts",
     "#tools/*": "./tools/*/index.ts"
   },
   "files": [

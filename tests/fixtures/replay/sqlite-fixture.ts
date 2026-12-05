@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs"
 import { join } from "node:path"
 import { DatabaseSync } from "node:sqlite"
-import { type WorkThresholds } from "#vigia/modules/review/public"
+import { type WorkThresholds } from "#overseer/modules/review/public"
 import {
   type FixtureMessage,
   type FixturePart,

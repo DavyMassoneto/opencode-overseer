@@ -1,8 +1,10 @@
-# @davy121/opencode-vigia
+# @davy121/opencode-overseer
+
+Formerly published as `@davy121/opencode-vigia`.
 
 Server plugin for OpenCode v2. Two independent mechanisms, one destination: the immediate parent session of a subagent.
 
-> Vigia gives the agent that delegated a task timely evidence that a child call keeps blocking its execution or that the delegated work has drifted from the objective. The parent decides whether to act; the child keeps its autonomy.
+> Overseer gives the agent that delegated a task timely evidence that a child call keeps blocking its execution or that the delegated work has drifted from the objective. The parent decides whether to act; the child keeps its autonomy.
 
 Both mechanisms send a synthetic message to the session that delegated the work — never a user message, never to the child, never as a message addressed to the user. An idle parent is woken by it; a busy parent reads it before its next model call. The child is not interrupted and does not see the notice.
 
@@ -17,7 +19,7 @@ Running commands on request, watching the lines a command prints, a general memo
 ## Install
 
 ```sh
-opencode plugin add @davy121/opencode-vigia
+opencode plugin add @davy121/opencode-overseer
 ```
 
 ## Configuration
@@ -26,7 +28,7 @@ opencode plugin add @davy121/opencode-vigia
 {
   "plugins": [
     {
-      "package": "@davy121/opencode-vigia",
+      "package": "@davy121/opencode-overseer",
       "options": { "foreground": { "thresholdSeconds": 60 } },
     },
   ],
@@ -45,7 +47,7 @@ At the deadline the plugin asks the server once for the child's current parent a
 
 The texts are fixed and written in Portuguese:
 
-- description: `Vigia: shell longo do subagente`
+- description: `Overseer: shell longo do subagente`
 - text: `Filho <id>: shell em primeiro plano havia <N> s às <hora UTC>. Operação: <classe>.`
 
 For example: `Filho ses_child: shell em primeiro plano havia 2 s às 05:30:00Z. Operação: shell.`
@@ -60,8 +62,8 @@ A window closes on the first finished step that brings the child to `review.work
 
 The notice is built by the plugin, in Portuguese, from a validated judgement:
 
-- description: `Vigia: revisar trabalho delegado`
-- text: `Vigia: possível desvio`, the child session ID, the fixed label of the finding code — one of `scope`, `constraint`, `repeat`, `verification` — followed by the judge's reason as an untrusted, escaped and redacted quotation, and the real message IDs behind the evidence.
+- description: `Overseer: revisar trabalho delegado`
+- text: `Overseer: possível desvio`, the child session ID, the fixed label of the finding code — one of `scope`, `constraint`, `repeat`, `verification` — followed by the judge's reason as an untrusted, escaped and redacted quotation, and the real message IDs behind the evidence.
 
 The judge never writes the notice. The notice is capped at 600 characters; every evidence message ID is kept and only the already redacted and escaped quotation is shortened, never in the middle of an escape. A second, different deviation of the same code with other evidence can be reported; a duplicate is dropped. After `review.maxNoticesPerObjective` notices for one child and one objective, no further judge call is made for that objective.
 
@@ -73,7 +75,7 @@ A judgement with no finding — `clear`, `insufficient`, an unreadable answer or
 {
   "plugins": [
     {
-      "package": "@davy121/opencode-vigia",
+      "package": "@davy121/opencode-overseer",
       "options": {
         "foreground": { "enabled": true, "thresholdSeconds": 120 },
         "review": { "model": "<providerID>/<modelID>", "workTokens": 40000 },
@@ -159,7 +161,7 @@ npm run validate
 npm run test:live
 ```
 
-The live suite is not part of `npm test`. It starts a private OpenCode 2.4.2 server on loopback from the `@opencode/cli` development dependency, with the provider's https base URL taken from `VIGIA_TEST_INFERENCE_URL` and the real model credential read read-only from the local OpenCode store, and it fails closed instead of falling back. Each run builds its own roots under `VIGIA_TEST_SCRATCH` (default: a folder in the operating system's temporary directory) and compares them to a manifest before the first write.
+The live suite is not part of `npm test`. It starts a private OpenCode 2.4.2 server on loopback from the `@opencode/cli` development dependency, with the provider's https base URL taken from `OVERSEER_TEST_INFERENCE_URL` and the real model credential read read-only from the local OpenCode store, and it fails closed instead of falling back. Each run builds its own roots under `OVERSEER_TEST_SCRATCH` (default: a folder in the operating system's temporary directory) and compares them to a manifest before the first write.
 
 ## Releases
 

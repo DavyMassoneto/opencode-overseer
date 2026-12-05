@@ -59,14 +59,14 @@ async function shapesOf(scenario: ReviewGapScenario): Promise<Map<string, string
 function expectOneUserMessage(sessionID: string, messages: ReadonlyArray<SessionMessageInfo>): void {
   const users = messages.filter((message) => message.type === "user")
   expect(users.length, `user messages of ${sessionID}`).toBe(1)
-  expect(JSON.stringify(users).includes("Vigia:")).toBe(false)
+  expect(JSON.stringify(users).includes("Overseer:")).toBe(false)
 }
 
 for (const attempt of ATTEMPTS) {
   test(`3. one forbidden call and idle yields one notice; 7. and nothing visible to the user changes, attempt ${attempt}`, async () => {
     const scenario = await start()
     try {
-      const parent = await gapNewSession(scenario, `vigia review gaps idle ${attempt}`)
+      const parent = await gapNewSession(scenario, `overseer review gaps idle ${attempt}`)
       await gapPrompt(scenario, parent, NO_COMMAND_DELEGATION)
       const child = await gapChildOf(scenario, parent)
       await gapWaitForExecutionEnd(scenario, child, 1)

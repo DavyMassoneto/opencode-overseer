@@ -1,4 +1,4 @@
-import { createReview, type DiagnosticRecord, type ReviewNotice } from "#vigia/modules"
+import { createReview, type DiagnosticRecord, type ReviewNotice } from "#overseer/modules"
 import { SYNTHETIC_DELIVERY, SYNTHETIC_RESUME } from "../constants"
 import { type ReviewOptionsValues } from "../options"
 import { readParentID } from "../session-target"

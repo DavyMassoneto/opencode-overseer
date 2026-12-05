@@ -27,7 +27,7 @@ test("a child interrupted while its shell is blocked and before the threshold pr
     middleModel: HAIKU_MODEL,
   })
   try {
-    const interrupted = await newSession(scenario, scenario.layout.project, "vigia gaps interrupted parent")
+    const interrupted = await newSession(scenario, scenario.layout.project, "overseer gaps interrupted parent")
     await promptAgent(scenario, interrupted, delegationOf(fixtureCommand(scenario, 0)))
     const child = await waitForChild(scenario.stream, interrupted)
     const startedAt = await waitForShellStart(scenario.stream, child)
@@ -45,7 +45,7 @@ test("a child interrupted while its shell is blocked and before the threshold pr
     )
     expect(interruption.at).toBeLessThan(startedAt + INTERRUPTION_THRESHOLD_SECONDS * MILLISECONDS_PER_SECOND)
 
-    const marker = await newSession(scenario, scenario.layout.project, "vigia gaps interruption marker")
+    const marker = await newSession(scenario, scenario.layout.project, "overseer gaps interruption marker")
     await promptAgent(scenario, marker, delegationOf(fixtureCommand(scenario, 1)))
     await waitForArrival(scenario, 1)
     const markerNotice = await waitForNotice({

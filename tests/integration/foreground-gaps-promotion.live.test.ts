@@ -30,7 +30,7 @@ test("a foreground shell promoted to background by its own timeout produces no n
     middleModel: HAIKU_MODEL,
   })
   try {
-    const promoted = await newSession(scenario, scenario.layout.project, "vigia gaps promoted parent")
+    const promoted = await newSession(scenario, scenario.layout.project, "overseer gaps promoted parent")
     await promptAgent(scenario, promoted, delegationWithTimeout(fixtureCommand(scenario, 0), PROMOTION_TIMEOUT_MS))
     const child = await waitForChild(scenario.stream, promoted)
     const startedAt = await waitForShellStart(scenario.stream, child)
@@ -39,7 +39,7 @@ test("a foreground shell promoted to background by its own timeout produces no n
     const promotion = firstEntryWhere(scenario.stream, (event) => isPromotion(event, child), "promotion")
     expect(promotion.at).toBeLessThan(startedAt + THRESHOLD_SECONDS * MILLISECONDS_PER_SECOND)
 
-    const marker = await newSession(scenario, scenario.layout.project, "vigia gaps promotion marker")
+    const marker = await newSession(scenario, scenario.layout.project, "overseer gaps promotion marker")
     await promptAgent(scenario, marker, delegationOf(fixtureCommand(scenario, 1)))
     await waitForArrival(scenario, 1)
     const markerNotice = await waitForNotice({

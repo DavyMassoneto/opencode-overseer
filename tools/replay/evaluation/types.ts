@@ -1,6 +1,6 @@
 import { type ScratchLayout } from "#fixtures/isolation"
 import { type EventStream, type RunningServer } from "#fixtures/opencode"
-import { type ClosedWindow, type FindingCode, type SentFinding } from "#vigia/modules/review/public"
+import { type ClosedWindow, type FindingCode, type SentFinding } from "#overseer/modules/review/public"
 
 import {
   type CommandFailure,

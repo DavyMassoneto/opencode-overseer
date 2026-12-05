@@ -1,5 +1,5 @@
 import { type Plugin } from "@opencode/plugin"
-import { type Observation } from "#vigia/modules"
+import { type Observation } from "#overseer/modules"
 
 export type OpenCodeHost = Plugin.Context
 

@@ -1,5 +1,5 @@
 import { Option, Schema } from "effect"
-import { type JudgeAnswer, type JudgeFailureCategory, type ReviewModel } from "#vigia/modules"
+import { type JudgeAnswer, type JudgeFailureCategory, type ReviewModel } from "#overseer/modules"
 import { type OpenCodeHost } from "../types"
 import {
   CATEGORY_AUTHENTICATION_FAILURE,

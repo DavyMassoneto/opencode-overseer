@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer"
-import { buildPrompt, type ClosedWindow, type SentFinding } from "#vigia/modules/review/public"
+import { buildPrompt, type ClosedWindow, type SentFinding } from "#overseer/modules/review/public"
 import {
   ERROR_PROMPT_DIVERGED,
   ERROR_PROMPT_MISSING,

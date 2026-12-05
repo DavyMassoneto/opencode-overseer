@@ -24,7 +24,7 @@ export interface SecondLocationInput {
 export async function probeSecondLocation(input: SecondLocationInput): Promise<ProbeRecordMatch> {
   const session = await createTestSession(input.client, {
     directory: input.project,
-    title: "vigia phase0 second location",
+    title: "overseer phase0 second location",
     agent: input.agent,
   })
   await promptSession(input.client, session.id, "Reply with the single word OK. Do not call any tool.")

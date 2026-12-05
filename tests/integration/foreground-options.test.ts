@@ -1,5 +1,5 @@
 import { expect, test } from "vitest"
-import { DEFAULT_THRESHOLD_SECONDS, resolveForegroundOptions } from "#vigia/integration"
+import { DEFAULT_THRESHOLD_SECONDS, resolveForegroundOptions } from "#overseer/integration"
 
 test("no options resolve to the default threshold", () => {
   const resolution = resolveForegroundOptions({})

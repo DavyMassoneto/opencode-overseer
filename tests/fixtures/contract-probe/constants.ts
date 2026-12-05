@@ -1,6 +1,6 @@
 import { Schema } from "effect"
 
-export const PROBE_PLUGIN_ID = "davy121.vigia.contract-probe"
+export const PROBE_PLUGIN_ID = "davy121.overseer.contract-probe"
 
 export const PROBE_OPTIONS = Schema.Struct({
   directory: Schema.String,
@@ -21,13 +21,14 @@ export const KIND_GENERATE = "probe.generate.text"
 export const KIND_GENERATE_FAILURE = "probe.generate.failure"
 export const KIND_MODELS = "probe.models"
 
-export const WAKE_METADATA_KEY = "vigiaProbeWake"
+export const WAKE_METADATA_KEY = "overseerProbeWake"
 
-export const WAKE_MESSAGE_ID = "msg_vigiaprobe0000000000000001"
+export const WAKE_MESSAGE_ID = "msg_overseerprobe0000000000001"
 
-export const WAKE_MESSAGE_TEXT = "Vigia probe synthetic: reply with one short sentence describing the step you are on."
+export const WAKE_MESSAGE_TEXT =
+  "Overseer probe synthetic: reply with one short sentence describing the step you are on."
 
-export const WAKE_DESCRIPTION = "Vigia probe synthetic"
+export const WAKE_DESCRIPTION = "Overseer probe synthetic"
 
 export const WAKE_ATTEMPT_LIMIT = 2
 
@@ -35,11 +36,11 @@ export const GENERATE_PROVIDER_ID = "omniroute"
 
 export const GENERATE_MODEL_ID = "cc/claude-haiku-5-5"
 
-export const GENERATE_PROMPT = "Reply with exactly: vigia-probe-ok"
+export const GENERATE_PROMPT = "Reply with exactly: overseer-probe-ok"
 
 export const MISSING_PROVIDER_ID = "omniroute"
 
-export const MISSING_MODEL_ID = "vigia/not-installed"
+export const MISSING_MODEL_ID = "overseer/not-installed"
 
 export const CATALOG_PROVIDER_ID = "opencode"
 
@@ -47,9 +48,9 @@ export const CATALOG_MODEL_ID = "hy4-flash-free"
 
 export const KIND_GENERATE_CATALOG = "probe.generate.catalog"
 
-export const INSTRUCTION_CANARY = "VIGIA-INSTRUCTION-CANARY-7f3a91"
+export const INSTRUCTION_CANARY = "OVERSEER-INSTRUCTION-CANARY-7f3a91"
 
-export const INSTRUCTIONS_PROBE_ID = "vigia-probe-context"
+export const INSTRUCTIONS_PROBE_ID = "overseer-probe-context"
 
 export const RECORDED_EVENT_TYPES = [
   "session.created",

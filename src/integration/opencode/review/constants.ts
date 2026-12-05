@@ -88,6 +88,6 @@ export const CATEGORY_AUTHENTICATION_FAILURE = "authentication-failure"
 
 export const CATEGORY_TRANSPORT_FAILURE = "transport-failure"
 
-export const DIAGNOSTIC_PREFIX = "Vigia: "
+export const DIAGNOSTIC_PREFIX = "Overseer: "
 
 export const DIAGNOSTIC_OPTIONS_KIND = "review-options"

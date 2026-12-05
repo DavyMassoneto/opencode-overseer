@@ -1,5 +1,5 @@
 import { dirname, join } from "node:path"
-import { type SentFinding } from "#vigia/modules/review/public"
+import { type SentFinding } from "#overseer/modules/review/public"
 import { ERROR_MANIFEST_SET_EMPTY, ERROR_SEPARATOR, ZERO } from "./constants"
 import {
   type JudgeRuntime,

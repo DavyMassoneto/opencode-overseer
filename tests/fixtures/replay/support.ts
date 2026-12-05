@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
+import { type ClosedWindow, initialWorkState, type ReviewEvent, reduceWork } from "#overseer/modules/review/public"
 import {
   closeDatabase,
   type EpisodeInput,
@@ -13,7 +14,6 @@ import {
   readChildSessions,
   replayWindows,
 } from "#tools/replay"
-import { type ClosedWindow, initialWorkState, type ReviewEvent, reduceWork } from "#vigia/modules/review/public"
 import { FIXTURE_CUTOFF, FIXTURE_THRESHOLDS } from "./sqlite-fixture"
 
 export interface OrderedWindow {

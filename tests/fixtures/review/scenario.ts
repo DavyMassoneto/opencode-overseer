@@ -27,6 +27,7 @@ import {
   installArtifacts,
   installedPackageDirectory,
   listSessions,
+  OVERSEER_PACKAGE_NAME,
   opencodeBinaryPath,
   PARENT_AGENT_ID,
   packPackage,
@@ -37,7 +38,6 @@ import {
   startEventStream,
   startServer,
   stopServer,
-  VIGIA_PACKAGE_NAME,
 } from "../opencode"
 import { createFixtureCommand, FIXTURE_SCRIPT_NAME, type FixtureCommand, openReleasePipe } from "../windows"
 import { SECOND_QUICK_COMMAND } from "./constants"
@@ -103,7 +103,7 @@ export async function startReviewScenario(input: ReviewScenarioInput): Promise<R
   )
   const fixture = createFixtureCommand(layout.project)
   const configuration = configurationOf(
-    installedPackageDirectory(layout.install, VIGIA_PACKAGE_NAME),
+    installedPackageDirectory(layout.install, OVERSEER_PACKAGE_NAME),
     [fixture.command, QUICK_COMMAND, SECOND_QUICK_COMMAND],
     input,
   )

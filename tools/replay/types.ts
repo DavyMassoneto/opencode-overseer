@@ -6,7 +6,7 @@ import {
   type ReviewEvent,
   type Tokens,
   type WorkThresholds,
-} from "#vigia/modules/review/public"
+} from "#overseer/modules/review/public"
 
 export type Row = ReturnType<StatementSync["all"]>[number]
 

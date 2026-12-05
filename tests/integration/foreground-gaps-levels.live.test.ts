@@ -28,7 +28,7 @@ test("a grandchild blocked in a foreground shell is announced once, to the middl
     middleModel: MIDDLE_MODEL,
   })
   try {
-    const root = await newSession(scenario, scenario.layout.project, "vigia gaps two levels root")
+    const root = await newSession(scenario, scenario.layout.project, "overseer gaps two levels root")
     await promptAgent(scenario, root, twoLevelDelegation(fixtureCommand(scenario, 0)))
     const middle = await waitForChild(scenario.stream, root)
     const grandchild = await waitForChild(scenario.stream, middle)

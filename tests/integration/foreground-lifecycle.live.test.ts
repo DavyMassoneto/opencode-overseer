@@ -26,7 +26,7 @@ function fixtureCommand(scenario: Scenario, index: number): string {
 }
 
 function delegationFor(command: string): string {
-  return `Delegate once with the subagent tool, agent vigia-test-child, and this description: run this exact command with the shell tool and wait for it to finish, then report its output: ${command}. Never run the command yourself.`
+  return `Delegate once with the subagent tool, agent overseer-test-child, and this description: run this exact command with the shell tool and wait for it to finish, then report its output: ${command}. Never run the command yourself.`
 }
 
 test("a call open before the reload gets no notice while a call started after it warns", async () => {
@@ -36,14 +36,14 @@ test("a call open before the reload gets no notice while a call started after it
     thresholdSeconds: RELOAD_THRESHOLD_SECONDS,
   })
   try {
-    const before = await newSession(scenario, scenario.layout.project, "vigia phase1 reload before")
+    const before = await newSession(scenario, scenario.layout.project, "overseer phase1 reload before")
     await promptAgent(scenario, before, delegationFor(fixtureCommand(scenario, 0)))
     const oldChild = await waitForChild(scenario.stream, before)
     const oldStart = await waitForShellStart(scenario.stream, oldChild)
     await waitForArrival(scenario, 0)
     await scenario.server.client.location.reload()
 
-    const after = await newSession(scenario, scenario.layout.project, "vigia phase1 reload after")
+    const after = await newSession(scenario, scenario.layout.project, "overseer phase1 reload after")
     await promptAgent(scenario, after, delegationFor(fixtureCommand(scenario, 1)))
     await waitForArrival(scenario, 1)
     const marker = await waitForNotice({ stream: scenario.stream, description: NOTICE_DESCRIPTION, sessionID: after })

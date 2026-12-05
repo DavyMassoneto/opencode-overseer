@@ -17,7 +17,7 @@ const BLOCKED_WAIT_MS = 90_000
 
 function delegationFor(command: string, background: boolean): string {
   const mode = background ? " with background set to true" : ""
-  return `Delegate once with the subagent tool, agent vigia-test-child, and this description: run this exact command with the shell tool${mode} and report what it printed: ${command}. Never run the command yourself.`
+  return `Delegate once with the subagent tool, agent overseer-test-child, and this description: run this exact command with the shell tool${mode} and report what it printed: ${command}. Never run the command yourself.`
 }
 
 function waitForShellExit(scenario: Scenario): Promise<void> {
@@ -41,12 +41,12 @@ function waitForShellExit(scenario: Scenario): Promise<void> {
 test("a quick shell, a failing shell and a background shell produce no notice", async () => {
   const scenario = await startScenario(SCENARIO_DEFAULTS)
   try {
-    const quick = await newSession(scenario, scenario.layout.project, "vigia phase1 quick")
+    const quick = await newSession(scenario, scenario.layout.project, "overseer phase1 quick")
     await promptAgent(scenario, quick, delegationFor(QUICK_COMMAND, false))
     await waitForShellExit(scenario)
     expect(noticesOf(scenario.stream, NOTICE_DESCRIPTION, quick).length).toBe(0)
 
-    const failing = await newSession(scenario, scenario.layout.project, "vigia phase1 failing")
+    const failing = await newSession(scenario, scenario.layout.project, "overseer phase1 failing")
     await promptAgent(scenario, failing, delegationFor(FAILING_COMMAND, false))
     await waitForShellExit(scenario)
     expect(noticesOf(scenario.stream, NOTICE_DESCRIPTION, failing).length).toBe(0)
@@ -57,7 +57,7 @@ test("a quick shell, a failing shell and a background shell produce no notice", 
       if (!fixture) {
         throw new Error("no fixture")
       }
-      const background = await newSession(backgroundScenario, backgroundScenario.layout.project, "vigia background")
+      const background = await newSession(backgroundScenario, backgroundScenario.layout.project, "overseer background")
       await promptAgent(backgroundScenario, background, delegationFor(fixture.command, true))
       await backgroundScenario.pipes[0]?.arrived
       await noticesWithin(backgroundScenario.stream, NOTICE_DESCRIPTION, background, OBSERVATION_WINDOW_MS)

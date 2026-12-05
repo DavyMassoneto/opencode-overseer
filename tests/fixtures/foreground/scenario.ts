@@ -26,6 +26,7 @@ import {
   FIXTURE_MODEL,
   installArtifacts,
   installedPackageDirectory,
+  OVERSEER_PACKAGE_NAME,
   opencodeBinaryPath,
   PARENT_AGENT_ID,
   type PermissionRule,
@@ -35,7 +36,6 @@ import {
   startEventStream,
   startServer,
   stopServer,
-  VIGIA_PACKAGE_NAME,
 } from "../opencode"
 import { createFixtureCommand, FIXTURE_SCRIPT_NAME, type FixtureCommand, openReleasePipe } from "../windows"
 import { FAILING_COMMAND, QUICK_COMMAND } from "./constants"
@@ -111,7 +111,7 @@ export async function startScenario(input: ScenarioInput): Promise<Scenario> {
     input.blockingCalls,
   )
   const configuration = configurationOf(
-    installedPackageDirectory(layout.install, VIGIA_PACKAGE_NAME),
+    installedPackageDirectory(layout.install, OVERSEER_PACKAGE_NAME),
     commandSet(fixtures),
     input,
   )

@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { type Observation } from "#vigia/modules"
+import { type Observation } from "#overseer/modules"
 import { RUNNING_STATUS, STATUS_KEY, TOOL_AFTER_HOOK, TOOL_BEFORE_HOOK } from "../constants"
 import { type ForegroundObserver, type HookRegistration, type OpenCodeHost } from "../types"
 import { SHELL_INPUT_PAYLOAD } from "./schemas"

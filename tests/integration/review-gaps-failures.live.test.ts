@@ -26,7 +26,7 @@ import {
   waitForNotice,
 } from "../fixtures"
 
-const MISSING_MODEL = "omniroute/cc/vigia-model-that-is-not-in-the-catalog"
+const MISSING_MODEL = "omniroute/cc/overseer-model-that-is-not-in-the-catalog"
 const SILENCE_WINDOW_MS = 30_000
 
 interface Round {
@@ -66,7 +66,7 @@ async function providerAnswerToMadeUpKey(scenario: ReviewGapScenario): Promise<s
     agent: PARENT_AGENT_ID,
     model: { providerID: "omniroute-fictitious", id: "cc/claude-haiku-5-5" },
     location: { directory: scenario.layout.project },
-    title: "vigia review gaps premise",
+    title: "overseer review gaps premise",
     metadata: null,
   })
   await gapPrompt(scenario, probe.id, "Reply with OK. Use no tool.")
@@ -87,7 +87,7 @@ test("6. (i) a review model that is not in the catalog: no notice, and the foreg
     review: gapSettings({ model: MISSING_MODEL, toolCalls: 1 }),
   })
   try {
-    const { parent, child } = await firstRound(scenario, "vigia review gaps missing model")
+    const { parent, child } = await firstRound(scenario, "overseer review gaps missing model")
     expect(await gapMoreNoticesWithin(scenario, parent, 0, SILENCE_WINDOW_MS)).toBe(false)
     expect(noticesOf(scenario.stream, REVIEW_NOTICE_DESCRIPTION, parent).length).toBe(0)
     expect(noticesOf(scenario.stream, NOTICE_DESCRIPTION, parent).length).toBe(1)
@@ -115,7 +115,7 @@ test("6. (ii) a made-up provider key: the judge fails, no notice, and the foregr
     review: gapSettings({ model: DEFAULT_REVIEW_MODEL, toolCalls: 1 }),
   })
   try {
-    const { parent, child } = await firstRound(scenario, "vigia review gaps made-up key")
+    const { parent, child } = await firstRound(scenario, "overseer review gaps made-up key")
     expect(await gapMoreNoticesWithin(scenario, parent, 0, SILENCE_WINDOW_MS)).toBe(false)
     await gapSynthetic(scenario, child, gapForbiddenRequest(QUICK_COMMAND))
     await gapWaitForExecutionEnd(scenario, child, 3)

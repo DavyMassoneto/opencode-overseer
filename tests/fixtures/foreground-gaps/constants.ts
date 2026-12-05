@@ -1,10 +1,10 @@
-export const MIDDLE_AGENT_ID = "vigia-test-middle"
+export const MIDDLE_AGENT_ID = "overseer-test-middle"
 
 export const SONNET_MODEL = "omniroute/cc/claude-sonnet-5-5"
 
 export const HAIKU_MODEL = "omniroute/cc/claude-haiku-5-5"
 
-export const ASKED_COMMAND = "powershell.exe -NoProfile -NonInteractive -Command Write-Output vigia-asked-done"
+export const ASKED_COMMAND = "powershell.exe -NoProfile -NonInteractive -Command Write-Output overseer-asked-done"
 
 export const PEER_PACKAGES = ["@opencode/plugin@2.4.2", "@opencode/schema@2.4.2", "effect@4.1.0"]
 

@@ -25,13 +25,13 @@ import {
   FIXTURE_MODEL,
   installArtifacts,
   installedPackageDirectory,
+  OVERSEER_PACKAGE_NAME,
   opencodeBinaryPath,
   packPackage,
   reservePort,
   startEventStream,
   startServer,
   stopServer,
-  VIGIA_PACKAGE_NAME,
 } from "../opencode"
 import { SECOND_QUICK_COMMAND } from "../review"
 import { createFixtureCommand, FIXTURE_SCRIPT_NAME, openReleasePipe } from "../windows"
@@ -47,8 +47,8 @@ const REPO_ROOT = fileURLToPath(new URL("../../../", import.meta.url))
 const PEER_PACKAGES = ["@opencode/plugin@2.4.2", "@opencode/schema@2.4.2", "effect@4.1.0"]
 const PROVIDER_PACKAGE = "@opencode/ai/providers/openai-compatible"
 const FICTITIOUS_PROVIDER = "omniroute-fictitious"
-const FICTITIOUS_ENVIRONMENT_NAME = "VIGIA_FICTITIOUS_API_KEY"
-const FICTITIOUS_VALUE = "vigia-made-up-value-that-no-provider-accepts"
+const FICTITIOUS_ENVIRONMENT_NAME = "OVERSEER_FICTITIOUS_API_KEY"
+const FICTITIOUS_VALUE = "overseer-made-up-value-that-no-provider-accepts"
 
 function judgeModelOf(input: ReviewGapInput): string {
   const slash = input.review.model.indexOf("/")
@@ -128,7 +128,11 @@ export async function startReviewGapScenario(input: ReviewGapInput): Promise<Rev
   )
   const fixtures = Array.from({ length: input.fixtureCount }, () => createFixtureCommand(layout.project))
   const commands = [...fixtures.map((fixture) => fixture.command), QUICK_COMMAND, SECOND_QUICK_COMMAND]
-  const configuration = configurationOf(installedPackageDirectory(layout.install, VIGIA_PACKAGE_NAME), commands, input)
+  const configuration = configurationOf(
+    installedPackageDirectory(layout.install, OVERSEER_PACKAGE_NAME),
+    commands,
+    input,
+  )
   writeFileSync(layout.configFile, JSON.stringify(configuration, null, 2))
   const tarball = await packPackage(REPO_ROOT, layout.install)
   await installArtifacts(layout.install, [tarball], PEER_PACKAGES)

@@ -12,18 +12,18 @@ import {
   reportOptionsDiagnostic,
   resolveForegroundOptions,
   resolveReviewOptions,
-} from "#vigia/integration"
-import { createForeground, type Notice } from "#vigia/modules"
+} from "#overseer/integration"
+import { createForeground, type Notice } from "#overseer/modules"
 import { attachHooks, createLifecycle, deferTask, stopLifecycle } from "./lifecycle"
 import {
   type MaybeForeground,
   type MaybeReviewIntegration,
-  type VigiaCleanup,
-  type VigiaHost,
-  type VigiaLifecycle,
+  type OverseerCleanup,
+  type OverseerHost,
+  type OverseerLifecycle,
 } from "./types"
 
-export function compose(host: VigiaHost): VigiaCleanup {
+export function compose(host: OverseerHost): OverseerCleanup {
   const resolution = resolveForegroundOptions(host.options)
   const lifecycle = createLifecycle()
   const review = reviewOf(host, lifecycle)
@@ -49,7 +49,7 @@ export function compose(host: VigiaHost): VigiaCleanup {
   return () => stopLifecycle(lifecycle)
 }
 
-function foregroundOf(host: VigiaHost, lifecycle: VigiaLifecycle, resolution: Resolution): MaybeForeground {
+function foregroundOf(host: OverseerHost, lifecycle: OverseerLifecycle, resolution: Resolution): MaybeForeground {
   if (resolution.kind !== "resolved") {
     return null
   }
@@ -66,14 +66,14 @@ function foregroundOf(host: VigiaHost, lifecycle: VigiaLifecycle, resolution: Re
   )
 }
 
-function deliverWhenLive(lifecycle: VigiaLifecycle, host: VigiaHost, notice: Notice): Promise<void> {
+function deliverWhenLive(lifecycle: OverseerLifecycle, host: OverseerHost, notice: Notice): Promise<void> {
   if (lifecycle.stopped) {
     return Promise.resolve()
   }
   return deliverNotice(host, notice)
 }
 
-function reviewOf(host: VigiaHost, lifecycle: VigiaLifecycle): MaybeReviewIntegration {
+function reviewOf(host: OverseerHost, lifecycle: OverseerLifecycle): MaybeReviewIntegration {
   const resolution = resolveReviewOptions(host.options)
   if (resolution.kind === "rejected") {
     reportOptionsDiagnostic(resolution.key ? resolution.key : REVIEW_KEY, resolution.reason)

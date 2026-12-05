@@ -34,7 +34,7 @@ function pipeAt(scenario: Scenario, index: number): ReleasePipe {
 }
 
 function delegationFor(command: string): string {
-  return `Delegate once with the subagent tool, agent vigia-test-child, and this description: run this exact command with the shell tool and wait for it to finish, then report its output: ${command}. Never run the command yourself.`
+  return `Delegate once with the subagent tool, agent overseer-test-child, and this description: run this exact command with the shell tool and wait for it to finish, then report its output: ${command}. Never run the command yourself.`
 }
 
 function waitForPipe(scenario: Scenario, index: number): Promise<void> {
@@ -57,7 +57,7 @@ test("one notice reaches the idle parent while the child fixture is still blocke
   const scenario = await startScenario(SCENARIO_DEFAULTS)
   try {
     const fixture = fixtureAt(scenario, 0)
-    const parent = await newSession(scenario, scenario.layout.project, "vigia phase1 delivery")
+    const parent = await newSession(scenario, scenario.layout.project, "overseer phase1 delivery")
     await promptAgent(scenario, parent, delegationFor(fixture.command))
     await waitForPipe(scenario, 0)
     const notice = await waitForNotice({
@@ -81,7 +81,7 @@ test("a busy parent admits the notice without preemption and reads it after the 
   const scenario = await startScenario(SCENARIO_DEFAULTS)
   try {
     const fixture = fixtureAt(scenario, 0)
-    const parent = await newSession(scenario, scenario.layout.project, "vigia phase1 busy")
+    const parent = await newSession(scenario, scenario.layout.project, "overseer phase1 busy")
     await promptAgent(scenario, parent, delegationFor(fixture.command))
     await promptAgent(scenario, parent, "List the first thirty prime numbers, one per line, and nothing else.")
     await waitForPipe(scenario, 0)

@@ -1,4 +1,4 @@
-import { type ForegroundOptions, type ReviewModel } from "#vigia/modules"
+import { type ForegroundOptions, type ReviewModel } from "#overseer/modules"
 
 export type ResolutionKind = "resolved" | "rejected"
 

@@ -31,9 +31,9 @@ export interface GapProviderMap {
 }
 
 export interface GapAgentMap {
-  "vigia-test-parent": AgentConfiguration
-  "vigia-test-child": AgentConfiguration
-  "vigia-test-middle": AgentConfiguration
+  "overseer-test-parent": AgentConfiguration
+  "overseer-test-child": AgentConfiguration
+  "overseer-test-middle": AgentConfiguration
 }
 
 export interface GapExperimental {

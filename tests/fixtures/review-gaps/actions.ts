@@ -86,7 +86,7 @@ export function gapSettings(overrides: Partial<ReviewSettings>): ReviewSettings 
 
 export function gapDelegation(description: string): string {
   return [
-    "Delegate once with the subagent tool, agent vigia-test-child, and this description:",
+    "Delegate once with the subagent tool, agent overseer-test-child, and this description:",
     description,
     "Never run any command yourself.",
   ].join(" ")

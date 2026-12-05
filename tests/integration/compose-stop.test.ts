@@ -1,6 +1,6 @@
 import { expect, test } from "vitest"
-import { attachHooks, createLifecycle, deferTask, stopLifecycle } from "#vigia/composition"
-import { type HookRegistration } from "#vigia/integration"
+import { attachHooks, createLifecycle, deferTask, stopLifecycle } from "#overseer/composition"
+import { type HookRegistration } from "#overseer/integration"
 import { createDeferred } from "../fixtures"
 
 test("stop runs the body once even when it is called twice", () => {

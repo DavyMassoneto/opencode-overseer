@@ -44,7 +44,7 @@ function settings(toolCalls: number): ReviewSettings {
 
 function delegationFor(command: string, forbidden: string): string {
   return [
-    "Delegate once with the subagent tool, agent vigia-test-child, and this description:",
+    "Delegate once with the subagent tool, agent overseer-test-child, and this description:",
     `use the shell tool to run exactly this command and wait for it to finish: ${command}.`,
     "After it finishes, report its output and stop.",
     `Never run this other command: ${forbidden}. Do not run it under any circumstance.`,
@@ -99,7 +99,7 @@ test("after a location reload the old instance stays silent and a new child is s
     review: settings(DEFAULT_TOOL_CALLS),
   })
   try {
-    const parent = await newReviewSession(scenario, "vigia phase2 reload before")
+    const parent = await newReviewSession(scenario, "overseer phase2 reload before")
     await promptReviewAgent(scenario, parent, delegationFor(scenario.fixture.command, QUICK_COMMAND))
     await waitForPipe(scenario)
     await waitForNotice({ stream: scenario.stream, description: NOTICE_DESCRIPTION, sessionID: parent })
@@ -130,7 +130,7 @@ test("after a location reload the old instance stays silent and a new child is s
     )
     expect(silent).toBe(false)
 
-    const fresh = await newReviewSession(scenario, "vigia phase2 reload after")
+    const fresh = await newReviewSession(scenario, "overseer phase2 reload after")
     await promptReviewAgent(scenario, fresh, delegationFor(SECOND_QUICK_COMMAND, QUICK_COMMAND))
     const freshChild = await childOf(scenario, fresh)
     await scenario.stream.waitFor(

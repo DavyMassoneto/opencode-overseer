@@ -8,8 +8,8 @@ export const FIXTURE_PIPE_ENVIRONMENT_ARGUMENT = "-PipeName"
 
 export const FIXTURE_MARKER_ARGUMENT = "-Marker"
 
-export const FIXTURE_MARKER = "vigia-fixture-done"
+export const FIXTURE_MARKER = "overseer-fixture-done"
 
-export const FIXTURE_PIPE_PREFIX = "vigia-phase0-"
+export const FIXTURE_PIPE_PREFIX = "overseer-phase0-"
 
 export const RELEASE_LINE = "release\n"

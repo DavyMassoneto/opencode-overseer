@@ -39,7 +39,7 @@ test.each(ATTEMPTS)(
       review: gapSettings({ toolCalls: THRESHOLD_CALLS }),
     })
     try {
-      const parent = await gapNewSession(scenario, `vigia review gaps threshold ${attempt}`)
+      const parent = await gapNewSession(scenario, `overseer review gaps threshold ${attempt}`)
       await gapPrompt(
         scenario,
         parent,
@@ -79,7 +79,7 @@ test.each(ATTEMPTS)(
       review: gapSettings({ toolCalls: 1, maxNoticesPerObjective: CAP }),
     })
     try {
-      const parent = await gapNewSession(scenario, `vigia review gaps cap ${attempt}`)
+      const parent = await gapNewSession(scenario, `overseer review gaps cap ${attempt}`)
       await gapPrompt(
         scenario,
         parent,

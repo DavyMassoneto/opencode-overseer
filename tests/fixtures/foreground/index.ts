@@ -42,7 +42,7 @@ export function waitForNotice(options: StreamNoticeOptions): Promise<NoticeEvent
         return false
       }
       return event.data.item.payload.description === options.description
-    }, "notice of the vigia")
+    }, "notice of the overseer")
     .then((event) => {
       const text =
         event.type === "session.inbox.enqueued" && event.data.item.type === "synthetic"

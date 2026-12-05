@@ -1,4 +1,4 @@
-import { type Observation } from "#vigia/modules"
+import { type Observation } from "#overseer/modules"
 import { type MaybeObservation, type PluginEvent } from "../types"
 import {
   COMMAND_INPUT_KEY,

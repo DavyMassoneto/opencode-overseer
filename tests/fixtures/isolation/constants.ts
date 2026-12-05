@@ -2,10 +2,10 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { type LinkType } from "./types"
 
-export const DEFAULT_SCRATCH_FOLDER = "vigia-scratch"
+export const DEFAULT_SCRATCH_FOLDER = "overseer-scratch"
 
-export const SCRATCH_ROOT = process.env.VIGIA_TEST_SCRATCH
-  ? process.env.VIGIA_TEST_SCRATCH
+export const SCRATCH_ROOT = process.env.OVERSEER_TEST_SCRATCH
+  ? process.env.OVERSEER_TEST_SCRATCH
   : join(tmpdir(), DEFAULT_SCRATCH_FOLDER)
 
 export const LOOPBACK_HOST = "127.0.0.1"
@@ -45,8 +45,8 @@ export const LINUX_SYSTEM_CONFIG_DIRECTORY = "/etc/opencode"
 
 export const DIRECTORY_LINK_TYPE: LinkType = process.platform === WINDOWS_PLATFORM ? "junction" : "dir"
 
-export const INFERENCE_URL_ENVIRONMENT = "VIGIA_TEST_INFERENCE_URL"
-export const OMNIROUTE_URL = process.env.VIGIA_TEST_INFERENCE_URL ? process.env.VIGIA_TEST_INFERENCE_URL : ""
+export const INFERENCE_URL_ENVIRONMENT = "OVERSEER_TEST_INFERENCE_URL"
+export const OMNIROUTE_URL = process.env.OVERSEER_TEST_INFERENCE_URL ? process.env.OVERSEER_TEST_INFERENCE_URL : ""
 export const OMNIROUTE_KEY_ENVIRONMENT = "OMNIROUTE_API_KEY"
 export const CREDENTIAL_INTEGRATION = "omniroute"
 export const CREDENTIAL_DATABASE_PARTS = [".local", "share", "opencode", "opencode.db"]

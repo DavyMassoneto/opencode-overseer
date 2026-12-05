@@ -1,6 +1,6 @@
 import { appendFileSync, existsSync, readFileSync } from "node:fs"
 import { Schema } from "effect"
-import { decideFinding, findingCandidate, parseVerdict } from "#vigia/modules/review/public"
+import { decideFinding, findingCandidate, parseVerdict } from "#overseer/modules/review/public"
 import {
   ERROR_ANNOTATIONS_INVALID,
   ERROR_ANNOTATIONS_MISSING,

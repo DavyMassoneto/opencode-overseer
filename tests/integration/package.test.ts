@@ -80,6 +80,6 @@ test("the source scan rejects a file that would break the rule", () => {
 test("the manifest exposes the TypeScript entry and the alias", () => {
   const manifest = JSON.parse(readFileSync(join(PACKAGE_ROOT, "package.json"), "utf8"))
   expect(manifest.exports["."]).toBe("./src/entry.ts")
-  expect(manifest.imports["#vigia/*"]).toBe("./src/*/index.ts")
+  expect(manifest.imports["#overseer/*"]).toBe("./src/*/index.ts")
   expect(manifest.files).toEqual(["src", "!src/**/tests"])
 })

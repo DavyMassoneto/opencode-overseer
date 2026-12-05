@@ -5,7 +5,7 @@ import {
   type ReviewWorkState,
   reduceWork,
   type WorkThresholds,
-} from "#vigia/modules/review/public"
+} from "#overseer/modules/review/public"
 import {
   COMPACTION_COMPLETED,
   FINISH_CONTENT_FILTER,

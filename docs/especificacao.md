@@ -1,8 +1,8 @@
-# Especificação do Vigia v1
+# Especificação do Overseer v1
 
 ## Objetivo
 
-O Vigia dá ao agente que delegou uma tarefa evidência oportuna de que uma chamada do filho continua bloqueando sua execução ou de que seu trabalho se afastou do objetivo. O pai decide se age; o filho mantém sua autonomia. Só o pai imediato recebe sintéticos.
+O Overseer dá ao agente que delegou uma tarefa evidência oportuna de que uma chamada do filho continua bloqueando sua execução ou de que seu trabalho se afastou do objetivo. O pai decide se age; o filho mantém sua autonomia. Só o pai imediato recebe sintéticos.
 
 ## Fora do escopo
 
@@ -10,7 +10,7 @@ Executar comandos a pedido, monitorar linhas, memória geral, painel, cálculo d
 
 ## Aviso A — shell longo em primeiro plano
 
-Elegível: filho com pai confirmado, tool `shell` direta, `codemode === false`, `background !== true`. Um único prazo, armado em `shell.created.data.info.time.started + foreground.thresholdSeconds` só depois de provar a associação pela tripla e pelo `shellID`. Resultado terminal, promoção a background, saída do processo, interrupção, idle, exclusão, perda de ownership ou unload cancelam o prazo. No vencimento o plugin confere uma vez pai atual e a mesma parte `running`, revalida após os `await` e entrega ao pai imediato com `delivery: "steer"` e `resume: true`, com `msg_` derivado de hash estável. Descrição fixa `Vigia: shell longo do subagente`; texto até 240 caracteres: `Filho <id>: shell em primeiro plano havia <N> s às <hora UTC>. Operação: <classe>.` Classes fechadas: espera explícita, acompanhamento de CI, teste/build, instalação, shell. Sem comando, PID, caminho, ambiente ou saída. Depois de reload ou restart, nenhuma chamada já aberta é adotada.
+Elegível: filho com pai confirmado, tool `shell` direta, `codemode === false`, `background !== true`. Um único prazo, armado em `shell.created.data.info.time.started + foreground.thresholdSeconds` só depois de provar a associação pela tripla e pelo `shellID`. Resultado terminal, promoção a background, saída do processo, interrupção, idle, exclusão, perda de ownership ou unload cancelam o prazo. No vencimento o plugin confere uma vez pai atual e a mesma parte `running`, revalida após os `await` e entrega ao pai imediato com `delivery: "steer"` e `resume: true`, com `msg_` derivado de hash estável. Descrição fixa `Overseer: shell longo do subagente`; texto até 240 caracteres: `Filho <id>: shell em primeiro plano havia <N> s às <hora UTC>. Operação: <classe>.` Classes fechadas: espera explícita, acompanhamento de CI, teste/build, instalação, shell. Sem comando, PID, caminho, ambiente ou saída. Depois de reload ou restart, nenhuma chamada já aberta é adotada.
 
 ## Aviso B — possível desvio
 

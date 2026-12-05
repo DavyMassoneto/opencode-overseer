@@ -28,7 +28,7 @@ test("a parent deleted before the deadline: the deletions and the process kill r
     middleModel: HAIKU_MODEL,
   })
   try {
-    const doomed = await newSession(scenario, scenario.layout.project, "vigia gaps deleted parent")
+    const doomed = await newSession(scenario, scenario.layout.project, "overseer gaps deleted parent")
     await promptAgent(scenario, doomed, delegationOf(fixtureCommand(scenario, 0)))
     const child = await waitForChild(scenario.stream, doomed)
     const startedAt = await waitForShellStart(scenario.stream, child)
@@ -65,7 +65,7 @@ test("a parent deleted before the deadline: the deletions and the process kill r
     expect(exitEntry.at).toBeLessThan(deadlineAt - MARGIN_MS)
     expect(deletion.index).toBeLessThan(exitEntry.index)
 
-    const marker = await newSession(scenario, scenario.layout.project, "vigia gaps deletion marker")
+    const marker = await newSession(scenario, scenario.layout.project, "overseer gaps deletion marker")
     await promptAgent(scenario, marker, delegationOf(fixtureCommand(scenario, 1)))
     await waitForArrival(scenario, 1)
     const markerNotice = await waitForNotice({

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest"
-import { resolveForegroundOptions, resolveReviewOptions } from "#vigia/integration"
+import { resolveForegroundOptions, resolveReviewOptions } from "#overseer/integration"
 
 test("with a valid model and no other option the review is active with the defaults", () => {
   const resolution = resolveReviewOptions({ review: { model: "omniroute/cc/claude-haiku-5-5" } })

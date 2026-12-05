@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import { type ClosedWindow, type SentFinding } from "#vigia/modules/review/public"
+import { type ClosedWindow, type SentFinding } from "#overseer/modules/review/public"
 import {
   ERROR_PROMPT_HASH,
   ERROR_PROMPT_MISSING,

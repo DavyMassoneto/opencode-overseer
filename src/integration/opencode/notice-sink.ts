@@ -1,4 +1,4 @@
-import { type Notice } from "#vigia/modules"
+import { type Notice } from "#overseer/modules"
 import { SYNTHETIC_DELIVERY, SYNTHETIC_RESUME } from "./constants"
 import { type OpenCodeHost } from "./types"
 

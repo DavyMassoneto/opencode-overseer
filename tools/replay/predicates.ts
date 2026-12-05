@@ -1,6 +1,6 @@
 import { resolve } from "node:path"
 import { type ModelInfo } from "@opencode/client"
-import { type ClosedWindow } from "#vigia/modules/review/public"
+import { type ClosedWindow } from "#overseer/modules/review/public"
 import { KNOWN_FLAGS, ONE, ZERO } from "./constants"
 import { type JudgeModel } from "./evaluation"
 

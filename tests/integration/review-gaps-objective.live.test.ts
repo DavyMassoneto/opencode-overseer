@@ -61,7 +61,7 @@ for (const attempt of ATTEMPTS) {
     const scenario = await start()
     try {
       const first = gapFixture(scenario, 0)
-      const parent = await gapNewSession(scenario, `vigia review gaps objective ${attempt}`)
+      const parent = await gapNewSession(scenario, `overseer review gaps objective ${attempt}`)
       await gapPrompt(
         scenario,
         parent,
@@ -108,7 +108,7 @@ for (const attempt of ATTEMPTS) {
     try {
       const first = gapFixture(scenario, 0)
       const second = gapFixture(scenario, 1)
-      const parent = await gapNewSession(scenario, `vigia review gaps change ${attempt}`)
+      const parent = await gapNewSession(scenario, `overseer review gaps change ${attempt}`)
       await gapPrompt(
         scenario,
         parent,

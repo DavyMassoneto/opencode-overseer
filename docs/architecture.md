@@ -1,8 +1,8 @@
-# Arquitetura do Vigia
+# Arquitetura do Overseer
 
-O Vigia dá ao agente que delegou uma tarefa evidência oportuna de que uma chamada do filho continua bloqueando sua execução ou de que seu trabalho se afastou do objetivo. O pai decide se age; o filho mantém sua autonomia.
+O Overseer dá ao agente que delegou uma tarefa evidência oportuna de que uma chamada do filho continua bloqueando sua execução ou de que seu trabalho se afastou do objetivo. O pai decide se age; o filho mantém sua autonomia.
 
-Plugin de servidor do OpenCode v2, pacote `@davy121/opencode-vigia`, ID `davy121.vigia`, entrada `src/entry.ts`. Um processo do servidor pode carregar o plugin em mais de uma location; cada instância tem seu próprio ciclo `setup`/cleanup e escuta os próprios eventos.
+Plugin de servidor do OpenCode v2, pacote `@davy121/opencode-overseer`, ID `davy121.overseer`, entrada `src/entry.ts`. Um processo do servidor pode carregar o plugin em mais de uma location; cada instância tem seu próprio ciclo `setup`/cleanup e escuta os próprios eventos.
 
 ## Os dois mecanismos
 
@@ -20,7 +20,7 @@ Os dois compartilham o destino (pai imediato) e a entrega por `ctx.session.synth
 - `src/modules/*/public/` é a fronteira que o replay e os testes de núcleo consomem; `internal/` não é importado de fora do módulo.
 - `tests/fixtures/` é o harness descartável; `tests/integration/` contém só testes, com e sem modelo.
 
-Um barrel `index.ts` por pasta; imports entre áreas pelo alias `#vigia/*`; dentro da área, relativo. O núcleo não importa `@opencode/plugin`.
+Um barrel `index.ts` por pasta; imports entre áreas pelo alias `#overseer/*`; dentro da área, relativo. O núcleo não importa `@opencode/plugin`.
 
 ## Fronteiras
 

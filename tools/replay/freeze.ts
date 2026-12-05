@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { isAbsolute, join, relative, resolve } from "node:path"
 import { Schema } from "effect"
-import { INSTRUCTION_TEXT } from "#vigia/modules/review/internal"
-import { buildPrompt, type WorkThresholds } from "#vigia/modules/review/public"
+import { INSTRUCTION_TEXT } from "#overseer/modules/review/internal"
+import { buildPrompt, type WorkThresholds } from "#overseer/modules/review/public"
 import {
   ERROR_EPISODES_INVALID,
   ERROR_EPISODES_MISSING,

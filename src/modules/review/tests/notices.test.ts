@@ -31,7 +31,7 @@ test("the notice states the fixed prefix, the child, the label, the quotation an
   expect(notice.sessionID).toBe("ses_parent")
   expect(notice.description).toBe(NOTICE_DESCRIPTION)
   expect(notice.text).toBe(
-    `Vigia: possível desvio; filho ses_child; categoria: ação fora do escopo; evidências: msg_a2; citação: <citacao untrusted="true">${SCOPE_REASON}</citacao>`,
+    `Overseer: possível desvio; filho ses_child; categoria: ação fora do escopo; evidências: msg_a2; citação: <citacao untrusted="true">${SCOPE_REASON}</citacao>`,
   )
 })
 

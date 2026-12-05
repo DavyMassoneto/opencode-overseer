@@ -14,7 +14,7 @@
     "types": ["node"],
     "paths": {
       "#fixtures/*": ["./tests/fixtures/*/index.ts"],
-      "#vigia/*": ["./src/*/index.ts"],
+      "#overseer/*": ["./src/*/index.ts"],
       "#tools/*": ["./tools/*/index.ts"]
     }
   },

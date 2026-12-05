@@ -1,4 +1,4 @@
-import { type ReviewSession } from "#vigia/modules"
+import { type ReviewSession } from "#overseer/modules"
 import { type PluginEvent } from "../types"
 import {
   COMPACTION_ENDED_EVENT,

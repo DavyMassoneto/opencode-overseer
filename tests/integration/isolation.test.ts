@@ -133,16 +133,16 @@ test("the generated policy allows only the fixture command and the parent delega
   expect(hasPermissionAllowed(rules, "edit", "C:/Windows/Temp/a.txt")).toBe(false)
   expect(hasPermissionAllowed(rules, "external_directory", "*")).toBe(false)
   expect(hasPermissionAllowed(rules, "read", "C:/Windows/win.ini")).toBe(false)
-  const parent = [...rules, ...buildAgents()["vigia-test-parent"].permissions]
-  expect(hasPermissionAllowed(parent, "subagent", "vigia-test-child")).toBe(true)
+  const parent = [...rules, ...buildAgents()["overseer-test-parent"].permissions]
+  expect(hasPermissionAllowed(parent, "subagent", "overseer-test-child")).toBe(true)
   expect(hasPermissionAllowed(parent, "subagent", "build")).toBe(false)
 })
 
 test("the generated configuration mirrors the provider and names the variables, never the key", () => {
   const layout = planScratchLayout(join(SCRATCH_ROOT, createRunFolderName()))
   const configuration = buildTestConfiguration({
-    pluginDirectory: join(layout.install, "node_modules", "@davy121", "opencode-vigia"),
-    probeDirectory: join(layout.install, "node_modules", "@davy121", "opencode-vigia-contract-probe"),
+    pluginDirectory: join(layout.install, "node_modules", "@davy121", "opencode-overseer"),
+    probeDirectory: join(layout.install, "node_modules", "@davy121", "opencode-overseer-contract-probe"),
     probeRecords: layout.probe,
     baseUrl: "https://inference.example/v1",
     fixtureCommands: [createFixtureCommand(layout.fixture).command],
@@ -150,7 +150,7 @@ test("the generated configuration mirrors the provider and names the variables, 
   expect(configuration.providers.omniroute.env).toEqual(["OMNIROUTE_API_KEY"])
   expect(configuration.providers.omniroute.settings.baseURL).toBe("https://inference.example/v1")
   expect(configuration.model).toBe("omniroute/cc/claude-haiku-5-5")
-  expect(configuration.agents["vigia-test-child"].mode).toBe("subagent")
+  expect(configuration.agents["overseer-test-child"].mode).toBe("subagent")
   expect(configuration.snapshots).toBe(false)
   expect(JSON.stringify(configuration).includes("OMNIROUTE_API_KEY=")).toBe(false)
 })

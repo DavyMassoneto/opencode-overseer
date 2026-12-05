@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import { type ClosedWindow, type WorkThresholds } from "#vigia/modules/review/public"
+import { type ClosedWindow, type WorkThresholds } from "#overseer/modules/review/public"
 import {
   DEVELOPMENT_SAMPLE_SIZE,
   EVALUATION_SAMPLE_SIZE,
